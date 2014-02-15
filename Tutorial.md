@@ -1,4 +1,4 @@
-# Getting Started
+# Take a look at data structure
 The basic building block of mshadow is class Tensor
 ```c++
 template<typename Device, int dimension>
@@ -11,6 +11,7 @@ Tensor<gpu,3> ts3;
 ```
 Tensor<cpu,2> means a two dimensional tensor in CPU, while Tensor<gpu,3> means three dimensional tensor in CPU. shape in Tensor gives the shape of the tensor.
 
+# Element-wise operations.
 The following code is from example/basic.cpp, that illustrate basic usage of mshadow.
 ```c++
 // header file to use mshadow
