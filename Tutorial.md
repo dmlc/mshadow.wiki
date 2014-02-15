@@ -37,7 +37,7 @@ struct Tensor<cpu,2>{
 
 To understand the data structure, consider the following code:
 ``` c++
-real_t data[9] = {0,1,2,3,4,5,7,8};
+real_t data[9] = {0,1,2,3,4,5,6,7,8};
 Tensor<cpu,2> ts; ts.dptr = data;
 ts.shape[0] = 2, ts.shape[1] = 3; ts.shape.stride_ = 3;  
 // now: ts[0][0] == 0, ts[0][1] == 1 , ts[1][0] == 3, ts[1][1] == 4 
@@ -47,12 +47,8 @@ for( index_t i = 0; i < ts.shape[1]; i ++ ){
     }
 }
 ```
-The resulting tensor should look like:
-```
-0 1
-3 4
-5 6
-```
+The result ts should be a 3 * 2 matrix, where data[2], data[5], data[8] are padding cells that are ignored.
+
 
 # Element-wise operations.
 The following code is from example/basic.cpp, that illustrate basic usage of mshadow.
