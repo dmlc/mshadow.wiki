@@ -1,5 +1,5 @@
 # Take a look at data structure
-The basic building block of mshadow is Tensor. The following is a simplified equivalent version of the declaration in [mashadow/tensor.h](../blob/master/mshadow/tensor.h)
+The basic data structure of mshadow is Tensor. The following is a simplified equivalent version of the declaration in [mashadow/tensor.h](../blob/master/mshadow/tensor.h)
 ```c++
 typedef real_t float;
 typedef unsigned index_t;
