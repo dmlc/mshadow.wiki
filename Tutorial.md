@@ -34,6 +34,8 @@ struct Tensor<cpu,2>{
 ```Shape<2>``` is a structure that stores shape information:
 * ```shape_[0]``` gives the lowest dimension, ```shape_[1]``` gives the second dimension, etc. This is **different** from numpy. 
 * ```stride_``` gives the number of cell space allocated in the lowest dimension. This is introduced when we introduce some padding cells in lowest dimension to make sure memory is aligned. 
+
+To understand the data structure, consider the following code:
 ``` c++
 real_t data[9] = {0,1,2,3,4,5,7,8};
 Tensor<cpu,2> ts; ts.dptr = data;
@@ -45,7 +47,12 @@ for( index_t i = 0; i < ts.shape[1]; i ++ ){
     }
 }
 ```
-
+The resulting tensor should look like:
+```
+0 1
+3 4
+5 6
+```
 
 # Element-wise operations.
 The following code is from example/basic.cpp, that illustrate basic usage of mshadow.
