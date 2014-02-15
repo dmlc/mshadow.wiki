@@ -129,7 +129,7 @@ void ExampleSigmoid( Tensor<xpu,2> out, const Tensor<xpu,2> &in ){
 There will also be a translated CUDA kernel version that runs in GPU. 
 
 ## Example
-The following code is from example/basic.cpp, that illustrate basic usage of mshadow.
+The following code is from example/basic.cpp, that illustrate basic usage of mshadow:
 
 ```c++
 // header file to use mshadow
