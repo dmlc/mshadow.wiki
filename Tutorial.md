@@ -34,10 +34,15 @@ struct Tensor<cpu,2>{
 * ```shape_[0]``` gives the lowest dimension, ```shape_[1]``` gives the second dimension, etc. This is **different** from numpy. 
 * ```stride_``` gives the number of cell space allocated in the lowest dimension. This is introduced when we introduce some padding cells in lowest dimension to make sure memory is aligned. 
 ``` c++
-real_t data[6] = {0,1,2,3,4,5};
-Tensor<cpu,2> ts;
-ts.shape[0] = 2, ts.shape[1] = 2; ts.shape.stride_ = 3;  
+real_t data[9] = {0,1,2,3,4,5,7,8};
+Tensor<cpu,2> ts; ts.dptr = data;
+ts.shape[0] = 2, ts.shape[1] = 3; ts.shape.stride_ = 3;  
 // now: ts[0][0] == 0, ts[0][1] == 1 , ts[1][0] == 3, ts[1][1] == 4 
+for( index_t i = 0; i < ts.shape[1]; i ++ ){
+    for( index_t j = 0; j < ts.shape[0], j ++ ){
+        printf("ts[%u][%u]=%f\n", i,j, ts[i][j] );
+    }
+}
 ```
 
 
