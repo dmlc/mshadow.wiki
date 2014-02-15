@@ -1,5 +1,5 @@
 # Getting Started
-The following code is from example/basic.cpp, that illustrate basic usage of mshadow
+The following code is from example/basic.cpp, that illustrate basic usage of mshadow.
 ```c++
 // header file to use mshadow
 #include "mshadow/tensor.h"
@@ -40,4 +40,11 @@ int main( void ){
 }
 ```
 
-The basic
+The basic building block of mshadow is class Tensor
+```
+template<typename Device, int dimension>
+struct Tensor{
+    real_t *dptr;
+    Shape<dimension> shape;
+};
+```
