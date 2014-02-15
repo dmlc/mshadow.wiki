@@ -3,8 +3,9 @@ The basic building block of mshadow is class Tensor, and shape
 ```c++
 typedef real_t float;
 typedef unsigned index_t;
-struct Shape<2>{
-    index_t shape_[ zMaxShape ];
+template<int dimension>
+struct Shape{
+    index_t shape_[ dimension ];
     index_t stride_;
 }
 template<typename Device, int dimension>
