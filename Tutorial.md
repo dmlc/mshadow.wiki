@@ -47,7 +47,7 @@ for( index_t i = 0; i < ts.shape[1]; i ++ ){
     }
 }
 ```
-The result ts should be a 3 * 2 matrix, where data[2], data[5], data[8] are padding cells that are ignored. 
+The result ts should be a 3 * 2 matrix, where data[2], data[5], data[8] are padding cells that are ignored. If you want a continuous memory, set ```stride_=shape_[0]```.
 
 # Element-wise operations.
 The following code is from example/basic.cpp, that illustrate basic usage of mshadow.
