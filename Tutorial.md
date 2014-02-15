@@ -4,5 +4,7 @@
 using namespace mshadow;
 using namespace mshadow::expr;
 int main( void ){
+    float
+
 }
 ```
