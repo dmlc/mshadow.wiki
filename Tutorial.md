@@ -32,7 +32,7 @@ struct Tensor<cpu,2>{
 ```  
 ```Shape<2>``` is a structure that stores shape information:
 * ```shape_[0]``` gives the lowest dimension, ```shape_[1]``` gives the second dimension, etc. This is **different** from numpy. 
-*```stride_``` is the actually number of elements in the lowest dimension space allocation.
+* ```stride_``` gives the number of cell space allocated in the lowest dimension. This is introduced when we need to pad the lowest dimension space
 
 # Element-wise operations.
 The following code is from example/basic.cpp, that illustrate basic usage of mshadow.
