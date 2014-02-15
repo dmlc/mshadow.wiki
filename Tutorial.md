@@ -64,6 +64,7 @@ Tensor<cpu,3> ts3 = NewCTensor( Shape3(5,3,2), 0.0f );
 // free space
 FreeSpace( ts2 ); FreeSpace( ts3 );
 ```
+All memory allocations in mshadow are **explicit**. There is **no** implicit memory allocation and de-allocation during any operations. This means ```Tensor<cpu,k>``` variable is more like a reference handle(pointer), instead of a object. If we assign a tensor to another variable, the two share the same content space.
 
 # Element-wise operations.
 The following code is from example/basic.cpp, that illustrate basic usage of mshadow.
