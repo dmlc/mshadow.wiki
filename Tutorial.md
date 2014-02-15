@@ -67,15 +67,26 @@ FreeSpace( ts2 ); FreeSpace( ts3 );
 All memory allocations in mshadow are **explicit**. There is **no** implicit memory allocation and de-allocation during any operations. This means ```Tensor<cpu,k>``` variable is more like a reference handle(pointer), instead of a object. If we assign a tensor to another variable, the two share the same content space.
 
 ## Element-wise operations
-All the operators(+,-,*,/,+= etc.) in mshadow are element-wise. Consider the following code
-```c ++
+All the operators(+,-,*,/,+= etc.) in mshadow are element-wise. Consider the following SGD update code:
+```c++
 void UpdateSGD( Tensor<cpu,2> weight, Tensor<cpu,2> grad, real_t eta, real_t lambda ){ 
     weight -= eta * ( grad + lambda * weight );
 }
 ```
+During execution, this code will be translated to
+```c++
+void UpdateSGD( Tensor<cpu,2> weight, Tensor<cpu,2> grad, real_t eta, real_t lambda ){ 
+    for( index_t y = 0; y < weight.shape[1]; y ++ )
+        for( index_t x = 0; x < weight.shape[0]; x ++ ){
+            weight[y][x] -= eta * ( grad[y][x] + lambda * weight );
+        }
+}
+```
+
 
 ## Example
 The following code is from example/basic.cpp, that illustrate basic usage of mshadow.
+
 ```c++
 // header file to use mshadow
 #include "mshadow/tensor.h"
