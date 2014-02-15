@@ -37,7 +37,9 @@ struct Tensor<cpu,2>{
 real_t data[6] = {0,1,2,3,4,5};
 Tensor<cpu,2> ts;
 ts.shape[0] = 2, ts.shape[1] = 2; ts.shape.stride_ = 3;  
+// now: ts[0][0] == 0, ts[0][1] == 1 , ts[1][0] == 3, ts[1][1] == 4 
 ```
+
 
 # Element-wise operations.
 The following code is from example/basic.cpp, that illustrate basic usage of mshadow.
