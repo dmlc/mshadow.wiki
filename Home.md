@@ -1,1 +1,1 @@
-[Tutorial]{https://github.com/tqchen/mshadow/wiki/Tutorial}
+[Tutorial](Tutorial)
