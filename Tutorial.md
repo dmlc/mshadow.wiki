@@ -54,11 +54,15 @@ An important design choice about mshadow is that the data structure is a *whiteb
 * For ```Tensor<cpu,k>```, the space can be created by ```new real_t[]```, or pointer to some existing space such as float array in last example. 
 * For ```Tensor<gpu,k>```, the space need to lie in GPU, created by ```cudaMallocPitch```
 
-mshadow also provides memory allocation routine.
+mshadow also provide explicit memory allocation routine, shown by following code
 ``` c++
-Tensor<cpu,2> ts(Shape2(5,3));
-AllocSpace( ts );
-FreeSpace( ts );
+// create a 5 x 3 tensor, and allocate space
+Tensor<cpu,2> ts2( Shape2(5,3) );
+AllocSpace( ts2 );
+// allocate 5 x 3 x 2 tensor, initialized by 0
+Tensor<cpu,3> ts3 = NewCTensor( Shape3(5,3,2), 0.0f );
+// free space
+FreeSpace( ts2 ); FreeSpace( ts3 );
 ```
 
 # Element-wise operations.
