@@ -13,6 +13,7 @@ struct Tensor{
     real_t *dptr;
     Shape<dimension> shape;
 };
+// this is how tensor object look like
 Tensor<cpu,2> ts2;
 Tensor<gpu,3> ts3;
 ```
