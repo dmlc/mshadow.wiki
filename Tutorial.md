@@ -30,6 +30,7 @@ struct Tensor<cpu,2>{
     Shape<2> shape;
 };
 ```  
+``` Tensor<cpu,2>``` contains ```dptr```, which points to the space that backup the tensor. 
 ```Shape<2>``` is a structure that stores shape information:
 * ```shape_[0]``` gives the lowest dimension, ```shape_[1]``` gives the second dimension, etc. This is **different** from numpy. 
 * ```stride_``` gives the number of cell space allocated in the lowest dimension. This is introduced when we introduce some padding cells in lowest dimension to make sure memory is aligned. 
