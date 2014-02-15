@@ -13,9 +13,9 @@ struct Tensor{
     real_t *dptr;
     Shape<dimension> shape;
 };
-// this is how shape object declaration
+// this is how shape object declaration look like
 Shape<2> shape2;
-// this is how tensor object declaration
+// this is how tensor object declaration look like
 Tensor<cpu,2> ts2;
 Tensor<gpu,3> ts3;
 ```
