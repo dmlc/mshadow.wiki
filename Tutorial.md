@@ -9,7 +9,7 @@ struct Tensor{
 Tensor<cpu,2> ts2;
 Tensor<gpu,3> ts3;
 ```
-
+Tensor<cpu,2> means a two dimensional tensor in CPU.
 
 The following code is from example/basic.cpp, that illustrate basic usage of mshadow.
 ```c++
