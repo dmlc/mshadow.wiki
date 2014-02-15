@@ -1,5 +1,5 @@
 # Take a look at data structure
-The basic building block of mshadow is class Tensor. The following is a simplified version
+The basic building block of mshadow is class Tensor. The following is a simplified version of the data structure declaration
 ```c++
 typedef real_t float;
 typedef unsigned index_t;
@@ -19,6 +19,8 @@ Shape<2> shape2;
 Tensor<cpu,2> ts2;
 Tensor<gpu,3> ts3;
 ```
+
+
 Tensor<cpu,2> means a two dimensional tensor in CPU, while Tensor<gpu,3> means three dimensional tensor in CPU. shape in Tensor gives the shape of the tensor.
 
 # Element-wise operations.
