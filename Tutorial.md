@@ -50,7 +50,7 @@ for( index_t i = 0; i < ts.shape[1]; i ++ ){
 The result ts should be a 3 * 2 matrix, where data[2], data[5], data[8] are padding cells that are ignored. If you want a continuous memory, set ```stride_=shape_[0]```.
 
 ## Memory Allocation
-An important design choice about mshadow is that the data structure is a *whitebox*: it works so long as we set the space pointer ```dptr``` and corresponding ```shape```: 
+An important design choice about mshadow is that the data structure is a **whitebox**: it works so long as we set the space pointer ```dptr``` and corresponding ```shape```: 
 * For ```Tensor<cpu,k>```, the space can be created by ```new real_t[]```, or pointer to some existing space such as float array in last example. 
 * For ```Tensor<gpu,k>```, the space need to lie in GPU, created by ```cudaMallocPitch```
 
@@ -82,8 +82,50 @@ void UpdateSGD( Tensor<cpu,2> weight, Tensor<cpu,2> grad, real_t eta, real_t lam
         }
 }
 ```
-As we can see, ```no memory allocation``` is happened in the translated code. For ```Tensor<gpu,k>```, the corresponding function will be translated into a CUDA kernel of same spirit. Thanks to [expression template](http://en.wikipedia.org/wiki/Expression_templates), this translation is happened in compile time.
+As we can see, *no memory allocation* is happened in the translated code. For ```Tensor<gpu,k>```, the corresponding function will be translated into a CUDA kernel of same spirit. Using [Expression Template](http://en.wikipedia.org/wiki/Expression_templates), the translation is happened during compile time. We can write simple lines of code while get the full performance of the translated code.
 
+## One code for both CPU and GPU
+Since mshadow have identical interface for ```Tensor<cpu,k>``` and ```Tensor<gpu,k>```, we can easily write one code that works in both CPU and GPU. For example, the following code compiles for both GPU and CPU Tensors.
+```c++
+template<typename xpu>
+void UpdateSGD( Tensor<xpu,2> weight, const Tensor<xpu,2> &grad, real_t eta, real_t lambda ){ 
+    weight -= eta * ( grad + lambda * weight );
+}
+```
+
+## Dot Product
+We also have short hands for dot product, as like follows. The code will be translated to call standard packages such as MKL and CuBLAS.
+```c++
+template<typename xpu>
+void Backprop( Tensor<xpu,2> gradin, const Tensor<xpu,2> &gradout, const Tensor<xpu,2> &netweight ){ 
+    gradin = dot( gradout, netweight.T() );
+}
+```
+
+## Define your own operations
+There are common cases when we want to define our own function. For example, assume we do not have element-wise sigmoid transformation in mshadow, which is very commonly used in machine learning algorithms. We simply use the following code to add sigmoid to mshadow
+```c++
+struct sigmoid{
+     MSHADOW_XINLINE static real_t Map(real_t a) {
+         return 1.0f/(1.0f+expf(-a));
+     }
+};
+template<typename xpu>
+void ExampleSigmoid( Tensor<xpu,2> out, const Tensor<xpu,2> &in ){ 
+    out = F<sigmoid>( in * 2.0f ) + 1.0f;
+}
+```
+The equivalent translated code is
+```
+template<typename xpu>
+void ExampleSigmoid( Tensor<xpu,2> out, const Tensor<xpu,2> &in ){ 
+    for( index_t y = 0; y < out.shape[1]; y ++ )
+        for( index_t x = 0; x < out.shape[0]; x ++ ){    
+            out[y][x] = sigmoid::Map( in[y][x] * 2.0f ) + 1.0f;
+        }
+    }
+}
+```
 ## Example
 The following code is from example/basic.cpp, that illustrate basic usage of mshadow.
 
