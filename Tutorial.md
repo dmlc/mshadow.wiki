@@ -1,6 +1,10 @@
 # Take a look at data structure
-The basic building block of mshadow is class Tensor
+The basic building block of mshadow is class Tensor, and shape
 ```c++
+struct Shape<2>{
+    index_t shape_[ zMaxShape ];
+    index_t stride_;
+}
 template<typename Device, int dimension>
 struct Tensor{
     real_t *dptr;
