@@ -30,7 +30,7 @@ struct Tensor<cpu,2>{
     Shape<2> shape;
 };
 ```  
- ```Shape<2>``` gives the shape information, ```shape_[0]``` gives the lowest dimension, ```shape_[1]``` gives the second dimension, etc. This is **different** from numpy
+ ```Shape<2>``` is a structure that stores shape information, ```shape_[0]``` gives the lowest dimension, ```shape_[1]``` gives the second dimension, etc. This is **different** from numpy. ```stride_``` gives the actually number of 
 
 # Element-wise operations.
 The following code is from example/basic.cpp, that illustrate basic usage of mshadow.
