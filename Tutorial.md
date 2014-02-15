@@ -7,7 +7,7 @@ template<int dimension>
 struct Shape{
     index_t shape_[ dimension ];
     index_t stride_;
-}
+};
 template<typename Device, int dimension>
 struct Tensor{
     real_t *dptr;
@@ -19,19 +19,15 @@ Shape<2> shape2;
 Tensor<cpu,2> ts2;
 Tensor<gpu,3> ts3;
 ```
-``` Tensor<cpu,2>``` means a two dimensional tensor in CPU, while ``` Tensor<gpu,3>``` means three dimensional tensor in CPU. ```Shape<k>``` gives the shape information of k-dimensional tensor. The declaration use template, and can be specialized into tensors in different dimension. this is what two dimensional tensor will look like:
+``` Tensor<cpu,2>``` means a two dimensional tensor in CPU, while ``` Tensor<gpu,3>``` means three dimensional tensor in CPU. ```Shape<k>``` gives the shape information of k-dimensional tensor. The declaration use template, and can be specialized into tensor of specific device and dimension. this is what two dimensional tensor will look like:
 ```c++
-typedef real_t float;
-typedef unsigned index_t;
-template<int dimension>
-struct Shape{
-    index_t shape_[ dimension ];
+struct Shape<2>{
+    index_t shape_[ 2 ];
     index_t stride_;
-}
-template<typename Device, int dimension>
-struct Tensor{
+};
+struct Tensor<cpu,2>{
     real_t *dptr;
-    Shape<dimension> shape;
+    Shape<2> shape;
 };
 ```  
 
