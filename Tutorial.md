@@ -1,4 +1,4 @@
-The following code is from example/basic.cpp
+The following code is from example/basic.cpp, that illustrate basic usage of mshadow
 ```c++
 // header file to use mshadow
 #include "mshadow/tensor.h"
