@@ -126,7 +126,7 @@ void ExampleSigmoid( Tensor<xpu,2> out, const Tensor<xpu,2> &in ){
     }
 }
 ```
-There will also be a translated CUDA kernel version that runs in GPU. 
+There will also be a translated CUDA kernel version that runs in GPU. Check out [example/defop.cpp](../blob/master/example/defop.cpp) for complete example.
 
 ## Example
 The following code is from [example/basic.cpp](../blob/master/example/basic.cpp), that illustrate basic usage of mshadow:
