@@ -19,7 +19,7 @@ Shape<2> shape2;
 Tensor<cpu,2> ts2;
 Tensor<gpu,3> ts3;
 ```
-Tensor<cpu,2> means a two dimensional tensor in CPU, while Tensor<gpu,3> means three dimensional tensor in CPU. Shape<k> gives the shape information of k-dimensional tensor.
+```Tensor<cpu,2>``` means a two dimensional tensor in CPU, while Tensor<gpu,3> means three dimensional tensor in CPU. Shape<k> gives the shape information of k-dimensional tensor.
 
 
 # Element-wise operations.
