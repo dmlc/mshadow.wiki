@@ -1,4 +1,4 @@
-## Getting Started
+The following code is from example/basic.cpp
 ```c++
 // header file to use mshadow
 #include "mshadow/tensor.h"
