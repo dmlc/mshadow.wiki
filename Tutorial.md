@@ -1,1 +1,1 @@
-===Geting started===
+## Getting started
