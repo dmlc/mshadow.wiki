@@ -1,3 +1,4 @@
+# Getting Started
 The following code is from example/basic.cpp, that illustrate basic usage of mshadow
 ```c++
 // header file to use mshadow
@@ -38,3 +39,5 @@ int main( void ){
     return 0;
 }
 ```
+
+The basic
