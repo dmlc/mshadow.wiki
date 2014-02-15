@@ -73,16 +73,16 @@ void UpdateSGD( Tensor<cpu,2> weight, Tensor<cpu,2> grad, real_t eta, real_t lam
     weight -= eta * ( grad + lambda * weight );
 }
 ```
-During execution, this code will be translated to
+During compilation, this code will be translated to the following form:
 ```c++
 void UpdateSGD( Tensor<cpu,2> weight, Tensor<cpu,2> grad, real_t eta, real_t lambda ){ 
     for( index_t y = 0; y < weight.shape[1]; y ++ )
         for( index_t x = 0; x < weight.shape[0]; x ++ ){
-            weight[y][x] -= eta * ( grad[y][x] + lambda * weight );
+            weight[y][x] -= eta * ( grad[y][x] + lambda * weight[y][x] );
         }
 }
 ```
-
+As we can see, ```no memory allocation``` is happened in the translated code. For ```Tensor<gpu,k>```, the corresponding function will be translated into a CUDA kernel of same spirit. Thanks to [expression template](http://en.wikipedia.org/wiki/Expression_templates), this translation is happened in compile time.
 
 ## Example
 The following code is from example/basic.cpp, that illustrate basic usage of mshadow.
