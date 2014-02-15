@@ -50,6 +50,8 @@ for( index_t i = 0; i < ts.shape[1]; i ++ ){
 The result ts should be a 3 * 2 matrix, where data[2], data[5], data[8] are padding cells that are ignored. If you want a continuous memory, set ```stride_=shape_[0]```.
 
 ## Memory Allocation
+An important design choice about mshadow is that the data structure is a *whitebox*. We have introduced the Tensor data structure.
+
 
 # Element-wise operations.
 The following code is from example/basic.cpp, that illustrate basic usage of mshadow.
