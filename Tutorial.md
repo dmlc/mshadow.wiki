@@ -33,7 +33,7 @@ struct Tensor<cpu,2>{
 ```Shape<2>``` is a structure that stores shape information:
 * ```shape_[0]``` gives the lowest dimension, ```shape_[1]``` gives the second dimension, etc. This is **different** from numpy. 
 * ```stride_``` gives the number of cell space allocated in the lowest dimension. This is introduced when we introduce some padding cells in lowest dimension to make sure memory is aligned. 
-```
+``` c++
 real_t data[6] = {0,1,2,3,4,5};
 Tensor<cpu,2> ts;
 ts.shape[0] = 2, ts.shape[1] = 2; ts.shape.stride_ = 3;  
