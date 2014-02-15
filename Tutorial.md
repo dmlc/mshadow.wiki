@@ -33,7 +33,7 @@ struct Tensor<cpu,2>{
 ``` Tensor<cpu,2>``` contains ```dptr```, which points to the space that backup the tensor. 
 ```Shape<2>``` is a structure that stores shape information:
 * ```shape_[0]``` gives the lowest dimension, ```shape_[1]``` gives the second dimension, etc. This is **different** from numpy. 
-* ```stride_``` gives the number of cell space allocated in the lowest dimension. This is introduced when we introduce some padding cells in lowest dimension to make sure memory is aligned. 
+* ```stride_``` gives the number of cell space allocated in the lowest dimension. This is introduced when we introduce some padding cells in lowest dimension to make sure memory is aligned. ```stride_``` is automatically set during memory allocation of tensor in mshadow.
 
 To understand the data structure, consider the following code:
 ``` c++
@@ -47,8 +47,7 @@ for( index_t i = 0; i < ts.shape[1]; i ++ ){
     }
 }
 ```
-The result ts should be a 3 * 2 matrix, where data[2], data[5], data[8] are padding cells that are ignored. ```stride_``` is automatically set during memory allocation of tensor in mshadow.
-
+The result ts should be a 3 * 2 matrix, where data[2], data[5], data[8] are padding cells that are ignored. 
 
 # Element-wise operations.
 The following code is from example/basic.cpp, that illustrate basic usage of mshadow.
