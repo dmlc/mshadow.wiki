@@ -115,8 +115,8 @@ void ExampleSigmoid( Tensor<xpu,2> out, const Tensor<xpu,2> &in ){
     out = F<sigmoid>( in * 2.0f ) + 1.0f;
 }
 ```
-The equivalent translated code is
-```
+The equivalent translated code for CPU is
+```c++
 template<typename xpu>
 void ExampleSigmoid( Tensor<xpu,2> out, const Tensor<xpu,2> &in ){ 
     for( index_t y = 0; y < out.shape[1]; y ++ )
@@ -126,6 +126,8 @@ void ExampleSigmoid( Tensor<xpu,2> out, const Tensor<xpu,2> &in ){
     }
 }
 ```
+There will also be a translated CUDA kernel version that runs in GPU.
+
 ## Example
 The following code is from example/basic.cpp, that illustrate basic usage of mshadow.
 
