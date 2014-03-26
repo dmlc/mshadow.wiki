@@ -14,7 +14,7 @@ There are two major types of expression:
    - Complex expressions are translated into specific implementations such as BLAS.
 
 ### Element-wise Operations
-The basic binary operators are overloaded for expressions, so we can write 
+The basic binary operators are overloaded to composite Mapper expressions, so we can write 
 ```c++
 weight = (-eta) * ( grad + lambda * weight ); 
 ```
@@ -35,8 +35,9 @@ struct sigmoid{
      }
 };
 template<typename xpu>
-void ExampleSigmoid( Tensor<xpu,2> out, const Tensor<xpu,2> &in ){ 
-    out = F<sigmoid>( in * 2.0f ) + 1.0f;
+void ExampleSigmoid( Tensor<xpu,2> out, const Tensor<xpu,2> &in ){
+    // equivalent to out = sigmoid(in*2) + 1; 
+    out = F<op::plus>( F<sigmoid>( in * 2.0f ), ScalarExp(1.0f) );
 }
 ```
 ### Matrix Multiplications
