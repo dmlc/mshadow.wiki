@@ -49,16 +49,17 @@ void Backprop( Tensor<xpu,2> gradin, const Tensor<xpu,2> &gradout, const Tensor<
 ### Other Extensions
 List of expressions:
 * [reshape](#reshape), reshapes a tensor to another shape, number of content must be same
+* [broadcast<?>](#broadcast), replicate a 1 dimension tensor in certain dimension
 
 ======
-##### reshape
+##### reshape 
+reshape( src, oshape )
 * reshapes a tensor to another shape, total number of elements must be same
 * parameters:
   - src: Tensor<xpu,dim>, input data
   - oshape: Shape<dim>, target shape
-Example
 ```c++
-void Example( void ){
+void ExampleReshape( void ){
     Tensor<cpu,2> dst = NewTensor<cpu>( Shape2(4,5) );
     Tensor<cpu,1> src = NewTensor<cpu>( Shape1(20), 1.0f ); 
     dst = reshape( src, dst.shape );
@@ -68,3 +69,18 @@ void Example( void ){
 ======
 
 ##### broadcast
+broadcast<dimcast>( src, shape )
+* replicate a 1 dimension tensor certain dimension, specified by template parameter dimcast
+* parameters:
+  - src: Tensor<xpu,1>, input 1 dimensional tensor
+  - shape: Shape<dimdst>, output shape
+```c++
+void ExampleBroadcast( void ){
+    Tensor<cpu,1> dst= NewTensor<cpu>( Shape2(2,3) );
+    Tensor<cpu,1> src = NewTensor<cpu>( Shape1(2), 1.0f );
+    src[0] = 2.0f;
+    dst = broadcast<1>( src, dst.shape );
+    // dst will be [2, 1; 2,1]
+    ...
+}
+```
