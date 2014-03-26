@@ -51,6 +51,7 @@ List of expressions:
 * [reshape](#reshape), reshapes a tensor to another shape, number of content must be same
 * [broadcast<?>](#broadcast), replicate a 1 dimension tensor in certain dimension
 * [repmat](#repmat), special case of broadcast<0>, repeat 1d tensor over rows
+
 ======
 ##### reshape 
 reshape( src, oshape )
@@ -78,9 +79,9 @@ broadcast< dimcast >( src, shape )
 void ExampleBroadcast( void ){
     Tensor<cpu,1> dst= NewTensor<cpu>( Shape2(2,3) );
     Tensor<cpu,1> src = NewTensor<cpu>( Shape1(2), 1.0f );
-    src[0] = 2.0f;
+    src[0] = 2.0f; src[1] = 1.0f;
     dst = broadcast<1>( src, dst.shape );
-    // dst will be [2, 1; 2,1]
+    // dst[0][0] = 2, dst[0][1] = 2; dst[1][0]=1, dst[1][1] = 1
     ...
 }
 ```
@@ -91,3 +92,13 @@ repmat( src, nrows )
 * input parameters:
   - src: Tensor<xpu,1>, input vector
   - nrows: int, number of rows in target
+```c++
+void ExampleBroadcast( void ){
+    Tensor<cpu,1> dst= NewTensor<cpu>( Shape2(3,2) );
+    Tensor<cpu,1> src = NewTensor<cpu>( Shape1(2), 1.0f );
+    src[0] = 2.0f; src[1] = 1.0f;
+    dst = repmat<1>( src, 3 );
+    // dst[0][0] = 2, dst[0][1] = 1; dst[1][0]=2, dst[1][1] = 1
+    ...
+}
+```
