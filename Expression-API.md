@@ -1,12 +1,13 @@
-Expression is the key concept in mshadow, a common operation of mshadow is ```tensor = some code to construct expression```, for example
-```c++
-weight =  - eta * ( grad + lambda * weight ); 
-```
-The right side ```- eta * ( grad + lambda * weight )``` construct the following (conceptually) data structure
-```
-BinaryOp<mul>( -eta, BinaryOp<plus>( grad, BinaryOp<mul>( lambda, weight ) ) )
-```
-The actual execution happens when the expression is assigned to weight, so the execution is *lazy*
+Expression is the key concept in mshadow, a common operation of mshadow is ```tensor = some code to construct expression```
+
+There are two major types of expression:
+* Mapper expression: only contain element-wise operations of Mapper expressions, can used as composition component of other operations.
+  - Tensor, scalar are Mapper expressions
+  - Example: ``` weight =  - eta * ( grad + lambda * weight )```,  ```lambda * weight``` is a Mapper expression, it further composites with grad to form an addition expression.
+* Complex expression: complex operations, need special translation rule to translate to specific implementations, can not be used as composition component of other operations.
+   - Example: ``` dot( lhs.T(), rhs )```,  is complex expression, we can not write
+``` dst =  1.0 + dot( lhs.T(), rhs )```
+   - But limited syntax is supported depending on specification, for example, we do support ``` dst +=  2.0f * dot( lhs.T(), rhs )```
 
 ### Element-wise Operations
 The basic binary operators are overloaded for expressions, so we can write 
