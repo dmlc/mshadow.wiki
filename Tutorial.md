@@ -60,7 +60,7 @@ mshadow also provide explicit memory allocation routine, demonstrated shown by f
 Tensor<gpu,2> ts2( Shape2(5,3) );
 AllocSpace( ts2 );
 // allocate 5 x 3 x 2 tensor on CPU, initialized by 0
-Tensor<cpu,3> ts3 = NewCTensor( Shape3(5,3,2), 0.0f );
+Tensor<cpu,3> ts3 = NewTensor<cpu>( Shape3(5,3,2), 0.0f );
 // free space
 FreeSpace( ts2 ); FreeSpace( ts3 );
 ```
