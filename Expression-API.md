@@ -47,7 +47,6 @@ void Backprop( Tensor<xpu,2> gradin, const Tensor<xpu,2> &gradout, const Tensor<
 }
 ```
 ### Other Extensions
-List of expressions:
 * [reshape](#reshape), reshapes a tensor to another shape, number of content must be same
 * [broadcast<?>](#broadcast), replicate a 1 dimension tensor in certain dimension
 * [repmat](#repmat), special case of broadcast<0>, repeat 1d tensor over rows
