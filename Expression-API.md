@@ -9,8 +9,9 @@ BinaryOp<mul>( -eta, BinaryOp<plus>( grad, BinaryOp<mul>( lambda, weight ) ) )
 The actual execution happens when the expression is assigned to weight, so the execution is *lazy*
 
 List of expressions:
-* [binary operators](#Element-wise Operations): +,-,* /
+* [binary operators](#Element-wise-Operations): +,-,* /
 * [reshape](#reshape)
+
 ### Element-wise Operations
 The basic binary operators are overloaded for expressions, so we can write 
 ```c++
