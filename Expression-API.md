@@ -34,6 +34,16 @@ void ExampleSigmoid( Tensor<xpu,2> out, const Tensor<xpu,2> &in ){
     out = F<sigmoid>( in * 2.0f ) + 1.0f;
 }
 ```
-
 ### Matrix Multiplications
+Matrix multiplications are supported by syntax, with things brackets [] are optional
+```
+dst <op> [scale*] dot( lhs [.T()] , rhs [.T()] ), op can be =,+=,-=
+```
+Example:
+```c++
+template<typename xpu>
+void Backprop( Tensor<xpu,2> gradin, const Tensor<xpu,2> &gradout, const Tensor<xpu,2> &netweight ){ 
+    gradin = dot( gradout, netweight.T() );
+}
+```
 ### Other extensions
