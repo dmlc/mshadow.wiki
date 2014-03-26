@@ -56,7 +56,7 @@ void Backprop( Tensor<xpu,2> gradin, const Tensor<xpu,2> &gradout, const Tensor<
 
 ======
 ##### reshape  
-* ```reshape( src, oshape )```
+* ```reshape( src, oshape )```, returns a Mapper expression
 * reshapes a tensor to another shape, total number of elements must be same
 * parameters:
   - src: ```Tensor<xpu,dim>```, input data
@@ -72,7 +72,7 @@ void ExampleReshape( void ){
 ======
 
 ##### broadcast
-* ```broadcast<dimcast>( src, shape )```
+* ```broadcast<dimcast>( src, shape )```,  returns a Mapper expression
 * replicate a 1 dimension tensor certain dimension, specified by template parameter dimcast
 * parameters:
   - src: ```Tensor<xpu,1>```, input 1 dimensional tensor
@@ -89,7 +89,7 @@ void ExampleBroadcast( void ){
 ```
 ======
 ##### repmat
-* ```repmat( src, nrows ) ````
+* ```repmat( src, nrows ) ````,  returns a Mapper expression
 * special case of broadcast<0>, repeat 1d tensor over rows
 * input parameters:
   - src: ```Tensor<xpu,1>```, input vector
