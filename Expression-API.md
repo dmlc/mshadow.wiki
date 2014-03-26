@@ -45,14 +45,14 @@ template<typename xpu>
 void Backprop( Tensor<xpu,2> gradin, const Tensor<xpu,2> &gradout, const Tensor<xpu,2> &netweight ){ 
     gradin = 2.0 * dot( gradout, netweight.T() );
 }
-
-====
+```
 ### Other Extensions
 List of expressions:
 * [reshape](#reshape), reshapes a tensor to another shape, number of content must be same
 
+======
 ##### reshape
-* reshapes a tensor to another shape, number of content must be same
+* reshapes a tensor to another shape, total number of elements must be same
 * parameters:
   - src: Tensor<xpu,dim>, input data
   - oshape: Shape<dim>, target shape
@@ -65,7 +65,6 @@ void Example( void ){
     ...
 }
 ```
-
-***
+======
 
 ##### broadcast
