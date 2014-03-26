@@ -2,9 +2,11 @@ This is the documentation for mshadow, Lightweight CPU/GPU Matrix/Tensor Templat
 
 * Use and customize mshadow
 
+### Getting started
+* Read [Tutorial](Tutorial) to get started
+* [Expression](Expression) gives a comprehensive list of expressions supported in mshadow
 ### Use and customize mshadow
 
 
-Collections of documentations
 
-*Read [Tutorial](Tutorial) to get started
+
