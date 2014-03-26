@@ -53,6 +53,6 @@ void Backprop( Tensor<xpu,2> gradin, const Tensor<xpu,2> &gradout, const Tensor<
 ### Other Extensions
 
 
-<a name="remove" href="Expression-API#wiki-reshape">#</a> reshape
+<a name="remove" href="Expression-API#reshape">#</a> reshape
 
-<a name="remove" href="Expression-API#wiki-reshape">#</a> broadcast
+<a name="remove" href="Expression-API#broadcast">#</a> broadcast
