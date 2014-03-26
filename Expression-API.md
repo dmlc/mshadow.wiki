@@ -54,11 +54,11 @@ List of expressions:
 
 ======
 ##### reshape 
-reshape( src, oshape )
+```reshape( src, oshape )```
 * reshapes a tensor to another shape, total number of elements must be same
 * parameters:
-  - src: Tensor<xpu,dim>, input data
-  - oshape: Shape<dim>, target shape
+  - src: ```Tensor<xpu,dim>```, input data
+  - oshape: ```Shape<dim>```, target shape
 ```c++
 void ExampleReshape( void ){
     Tensor<cpu,2> dst = NewTensor<cpu>( Shape2(4,5) );
@@ -70,11 +70,11 @@ void ExampleReshape( void ){
 ======
 
 ##### broadcast
-broadcast< dimcast >( src, shape )
+```broadcast<dimcast>( src, shape )```
 * replicate a 1 dimension tensor certain dimension, specified by template parameter dimcast
 * parameters:
-  - src: Tensor<xpu,1>, input 1 dimensional tensor
-  - shape: Shape<dimdst>, output shape
+  - src: ```Tensor<xpu,1>```, input 1 dimensional tensor
+  - shape: ```Shape<dimdst>```, output shape
 ```c++
 void ExampleBroadcast( void ){
     Tensor<cpu,1> dst= NewTensor<cpu>( Shape2(2,3) );
@@ -87,13 +87,13 @@ void ExampleBroadcast( void ){
 ```
 ======
 ##### repmat
-repmat( src, nrows ) 
+```repmat( src, nrows ) ````
 * special case of broadcast<0>, repeat 1d tensor over rows
 * input parameters:
-  - src: Tensor<xpu,1>, input vector
-  - nrows: int, number of rows in target
+  - src: ```Tensor<xpu,1>```, input vector
+  - nrows: ```int```, number of rows in target
 ```c++
-void ExampleBroadcast( void ){
+void ExampleRepmat( void ){
     Tensor<cpu,1> dst= NewTensor<cpu>( Shape2(3,2) );
     Tensor<cpu,1> src = NewTensor<cpu>( Shape1(2), 1.0f );
     src[0] = 2.0f; src[1] = 1.0f;
