@@ -46,4 +46,5 @@ void Backprop( Tensor<xpu,2> gradin, const Tensor<xpu,2> &gradout, const Tensor<
     gradin = 2.0 * dot( gradout, netweight.T() );
 }
 ```
-### Other extensions
+### Other Extensions
+* reshape
