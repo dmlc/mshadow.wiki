@@ -10,8 +10,7 @@ The actual execution happens when the expression is assigned to weight, so the e
 
 List of expressions:
 * [binary operators](#Element-wise Operations): +,-,* /
-
-* [reshape](#wiki-reshape)
+* [reshape](#reshape)
 ### Element-wise Operations
 The basic binary operators are overloaded for expressions, so we can write 
 ```c++
