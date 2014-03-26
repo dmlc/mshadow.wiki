@@ -8,12 +8,12 @@ BinaryOp<mul>( -eta, BinaryOp<plus>( grad, BinaryOp<mul>( lambda, weight ) ) )
 ```
 The actual execution happens when the expression is assigned to weight, so the execution is *lazy*
 
-### Binary Element-wise Operations
-The basic operators are overloaded for expressions, so we can write 
+### Element-wise Operations
+The basic binary operators are overloaded for expressions, so we can write 
 ```c++
 weight = (-eta) * ( grad + lambda * weight ); 
 ```
-We can also use customized binary operators:
+We can also use customized binary operators, and unary operators:
 ```c++
 struct maximum{
      MSHADOW_XINLINE static real_t Map(real_t a, real_t b) {
@@ -24,7 +24,16 @@ template<typename xpu>
 void ExampleMaximum( Tensor<xpu,2> out, const Tensor<xpu,2> &A,  const Tensor<xpu,2> &B ){
     out= 10.0f * F<maximum>( A+1.0f, B ); 
 }
+struct sigmoid{
+     MSHADOW_XINLINE static real_t Map(real_t a) {
+         return 1.0f/(1.0f+expf(-a));
+     }
+};
+template<typename xpu>
+void ExampleSigmoid( Tensor<xpu,2> out, const Tensor<xpu,2> &in ){ 
+    out = F<sigmoid>( in * 2.0f ) + 1.0f;
+}
 ```
-### Unary Element-wise Operations
+
 ### Matrix Multiplications
 ### Other extensions
