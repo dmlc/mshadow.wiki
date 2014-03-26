@@ -55,7 +55,7 @@ List of expressions:
 * parameters:
   - src: Tensor<xpu,dim>, input data
   - oshape: Shape<dim>, target shape
-* example usage:
+Example
 ```c++
 void Example( void ){
     Tensor<cpu,2> dst = NewTensor<cpu>( Shape2(4,5) );
@@ -64,5 +64,7 @@ void Example( void ){
     ...
 }
 ```
+
+***
 
 ##### broadcast
