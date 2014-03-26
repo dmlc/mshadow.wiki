@@ -8,10 +8,6 @@ BinaryOp<mul>( -eta, BinaryOp<plus>( grad, BinaryOp<mul>( lambda, weight ) ) )
 ```
 The actual execution happens when the expression is assigned to weight, so the execution is *lazy*
 
-List of expressions:
-* [binary operators](#Element-wise-Operations): +,-,* /
-* [reshape](#reshape)
-
 ### Element-wise Operations
 The basic binary operators are overloaded for expressions, so we can write 
 ```c++
@@ -51,8 +47,22 @@ void Backprop( Tensor<xpu,2> gradin, const Tensor<xpu,2> &gradout, const Tensor<
 }
 ```
 ### Other Extensions
+List of expressions:
+* [reshape](#reshape), reshapes a tensor to another shape, number of content must be same
 
-###reshape
-<a name="remove" href="Expression-API#reshape">#</a> reshape
+##### reshape
+* reshapes a tensor to another shape, number of content must be same
+* parameters:
+  - src: Tensor<xpu,dim>, input data
+  - oshape: Shape<dim>, target shape
+* example usage:
+```c++
+void Example( void ){
+    Tensor<cpu,2> dst = NewTensor<cpu>( Shape2(4,5) );
+    Tensor<cpu,1> src = NewTensor<cpu>( Shape1(20), 1.0f ); 
+    dst = reshape( src, dst.shape );
+    ...
+}
+```
 
-<a name="remove" href="Expression-API#broadcast">#</a> broadcast
+##### broadcast
