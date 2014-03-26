@@ -1,4 +1,3 @@
-### Documentation Hompage
 This is the documentation for mshadow, Lightweight CPU/GPU Matrix/Tensor Template Library in C++/CUDA. Contents
 
 * Use and customize mshadow
