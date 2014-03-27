@@ -8,11 +8,11 @@ This is the documentation for mshadow: A Lightweight CPU/GPU Matrix/Tensor Templ
 ### What (documents) to read when using mshadow
 * Basically, all the files ends in ```-inl.hpp, -inl.cuh``` are implementations, and can be ignored if only using mshadow
 * The files ends in ```.h``` are heavily commented with [doxyen format](http://www.doxygen.org/), and can be used to generate the corresponding document 
-* List of useful headers that needed to be included independently, read comments directly, or doxygen generated documents, an online version of doxygen generated documents is [here](http://homes.cs.washington.edu/~tqchen/mshadow)
-    - [mashadow/tensor.h](../blob/master/mshadow/tensor.h): core header, contains all data structure, and core functions
-    - [mashadow/tensor_random.h](../blob/master/mshadow/tensor_random.h): random number generator
-    - [mashadow/tensor_io.h](../blob/master/mshadow/tensor_io.h): utils for save write to binary file
-    - [mashadow/tensor_container.h](../blob/master/mshadow/tensor_container.h): an potential useful implementation that handles memory allocation like STL
+* List of useful headers that needed to be included independently, read comments directly, or doxygen generated documents, an online version of doxygen generated documents is [Here](http://homes.cs.washington.edu/~tqchen/mshadow)
+    - [mashadow/tensor.h](http://homes.cs.washington.edu/~tqchen/mshadow/tensor_8h.html): core header, contains all data structure, and core functions
+    - [mashadow/tensor_random.h](http://homes.cs.washington.edu/~tqchen/mshadow/tensor__random_8h.html): random number generator
+    - [mashadow/tensor_io.h](http://homes.cs.washington.edu/~tqchen/mshadow/tensor__io_8h.html): utils for save write to binary file
+    - [mashadow/tensor_container.h](http://homes.cs.washington.edu/~tqchen/mshadow/tensor__container_8h.html): an potential useful implementation that handles memory allocation like STL
 * Doxygen works well for normal APIs header listed above, except for expression related codes. They also comes with detail comments, but maybe not straight forward to understand, read [Expression API](Expression API) for documentation of expression.
    - [mashadow/tensor_expr.h](../blob/master/mshadow/tensor_expr.h): definition of expression template
    - [mashadow/tensor_expr_ext.h](../blob/master/mshadow/tensor_expr_ext.h): extension of expressions
