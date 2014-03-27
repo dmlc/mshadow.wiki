@@ -43,7 +43,7 @@ void ExampleSigmoid( Tensor<xpu,2> out, const Tensor<xpu,2> &in ){
 ### Matrix Multiplications
 Matrix multiplications are supported by following syntax, with things brackets [] are optional
 ```
-dst <op> [scale*] dot( lhs [.T()] , rhs [.T()] ), op can be =,+=,-=
+dst <sv> [scale*] dot( lhs [.T()] , rhs [.T()] ), <sv> can be =,+=,-=
 ```
 Example:
 ```c++
@@ -53,11 +53,18 @@ void Backprop( Tensor<xpu,2> gradin, const Tensor<xpu,2> &gradout, const Tensor<
 }
 ```
 ### Other Extensions
-In the following detailed descriptions, we will use ```Tensor<xpu,dim>``` to refer to any Tensor with device any device and dimension. ```xpu```, ```dim```, are template parameters that we hide.
+Naming conventions:
+* ```Tensor<xpu,dim>``` to refer to any Tensor with device any device and dimension. 
+* ```xpu```, ```dim```, are implicit template parameters. 
+* ```Expr<xpu,dim>``` will be used to refer to any mapper expression with type ```Tensor<xpu,dim>```.
+
+List of functions:
 * [reshape](#reshape): reshapes a tensor to another shape, number of content must be same
 * [broadcast<?>](#broadcast): replicate a 1 dimension tensor in certain dimension
 * [repmat](#repmat), special case of broadcast<0>: repeat vector over rows to form a matrix
 * [sumall_except_dim<?>](#sumall_except_dim), sum over all the dimensions, except the dimension specified in template parameter
+* [sum_rows](#sum_rows), special case of sumall_except_dim<0>, sum of rows in the matrix
+
 ======
 ##### reshape  
 * ```reshape( Tensor<xpu,dim> src, Shape<dimdst> oshape )```
@@ -111,20 +118,37 @@ void ExampleRepmat( void ){
     ...
 }
 ```
-
+======
 ##### sumall_except_dim
-* ```sumall_except_dim<dimkeep>( Tensor<xpu,dim> src ) ````
-* a sum over all dimensions, except dimkeep
+* ```sumall_except_dim<dimkeep>( Expr<xpu,dim> src ) ````
+* sum over all dimensions, except dimkeep
 * input parameters:
-  - src: input tensor
+  - src: input mapper expression
 * return expression type:  ```Tensor<xpu,1>```, with ```shape=(src.shape[dimkeep])```,  is Complex expression
-* Syntax: ```dst [op] [scale*] sumall_except_dim<dimkeep>( Tensor<xpu,dim> src ) ````
+* Syntax: ```dst [sv] [scale*] sumall_except_dim<dimkeep>( src ) , <sv> can be =,+=,-=,*=,/=````
 ```c++
 void ExampleSumAllExceptDim( void ){
     Tensor<cpu,3> src = NewTensor<cpu>( Shape3(2,3,2), 1.0f );
     Tensor<cpu,1> dst = NewTensor<cpu>( Shape1(3), 1.0f );
-    dst += sum_all_except<1>( src );
-    // dst[0] = 1.0f + 4.0f = 5.0f
+    dst += sum_all_except<1>( src * 2.0f );
+    // dst[0] = 1.0 + 4.0 *2.0 = 9.0
+    ...
+}
+```
+======
+##### sum_rows
+* ```sum_rows( Expr<xpu,2> src ) ````
+* sum of rows in the matrix
+* input parameters:
+  - src: input mapper  expression
+* return expression type:  ```Tensor<xpu,1>```, with ```shape=(src.shape[0])```,  is Complex expression
+* Syntax: ```dst [sv] [scale*] sum_rows( src ) , <sv> can be =,+=,-=,*=,/=````
+```c++
+void ExampleSumAllExceptDim( void ){
+    Tensor<cpu,2> src = NewTensor<cpu>( Shape2(3,2), 1.0f );
+    Tensor<cpu,1> dst = NewTensor<cpu>( Shape1(2), 1.0f );
+    dst += sum_rows( src + 1.0f );
+    // dst[0] = 1.0 + 3.0 *(1.0+1.0) = 7.0
     ...
 }
 ```
