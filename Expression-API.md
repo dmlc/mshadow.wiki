@@ -59,11 +59,11 @@ void Backprop( Tensor<xpu,2> gradin, const Tensor<xpu,2> &gradout, const Tensor<
 
 ======
 ##### reshape  
-* ```reshape( src, oshape )```,  is Mapper expression
+* ```reshape( Tensor<xpu,dim> src, Shape<dim> oshape )```,  is Mapper expression
 * reshapes a tensor to another shape, total number of elements must be same
 * parameters:
-  - src: ```Tensor<xpu,dim>```, input data
-  - oshape: ```Shape<dim>```, target shape
+  - src:  input data
+  - oshape: target shape
 ```c++
 void ExampleReshape( void ){
     Tensor<cpu,2> dst = NewTensor<cpu>( Shape2(4,5) );
@@ -75,11 +75,11 @@ void ExampleReshape( void ){
 ======
 
 ##### broadcast
-* ```broadcast<dimcast>( src, shape )```, is  Mapper expression
+* ```broadcast<dimcast>( Tensor<xpu,1> src, Shape<dimdst> shape )```, is  Mapper expression
 * replicate a 1 dimension tensor certain dimension, specified by template parameter dimcast
 * parameters:
-  - src: ```Tensor<xpu,1>```, input 1 dimensional tensor
-  - shape: ```Shape<dimdst>```, output shape
+  - src: input 1 dimensional tensor
+  - shape: shape of output
 ```c++
 void ExampleBroadcast( void ){
     Tensor<cpu,1> dst= NewTensor<cpu>( Shape2(2,3) );
@@ -92,11 +92,11 @@ void ExampleBroadcast( void ){
 ```
 ======
 ##### repmat
-* ```repmat( src, nrows ) ````, is Mapper expression
+* ```repmat( Tensor<xpu,1> src, int nrows ) ````, is Mapper expression
 * special case of broadcast<0>, repeat 1d tensor over rows
 * input parameters:
-  - src: ```Tensor<xpu,1>```, input vector
-  - nrows: ```int```, number of rows in target
+  - src: input vector
+  - nrows: number of rows in target
 ```c++
 void ExampleRepmat( void ){
     Tensor<cpu,1> dst= NewTensor<cpu>( Shape2(3,2) );
