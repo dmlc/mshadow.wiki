@@ -53,17 +53,19 @@ void Backprop( Tensor<xpu,2> gradin, const Tensor<xpu,2> &gradout, const Tensor<
 }
 ```
 ### Other Extensions
+In the following detailed descriptions, we will use ```Tensor<xpu,dim>``` to refer to any Tensor with device any device and dimension. 
 * [reshape](#reshape), reshapes a tensor to another shape, number of content must be same
 * [broadcast<?>](#broadcast), replicate a 1 dimension tensor in certain dimension
 * [repmat](#repmat), special case of broadcast<0>, repeat 1d tensor over rows
 
 ======
 ##### reshape  
-* ```reshape( Tensor<xpu,dim> src, Shape<dim> oshape )```,  is Mapper expression
+* ```reshape( Tensor<xpu,dim> src, Shape<dimdst> oshape )```,  is Mapper expression
 * reshapes a tensor to another shape, total number of elements must be same
 * parameters:
   - src:  input data
   - oshape: target shape
+* result expression: Tensor<xpu,dimdst> with shape specified by oshape 
 ```c++
 void ExampleReshape( void ){
     Tensor<cpu,2> dst = NewTensor<cpu>( Shape2(4,5) );
