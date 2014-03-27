@@ -161,15 +161,12 @@ void ExampleSumRows( void ){
   - img: source image; shape[2]:  in_channels, shape[1]: in_height, shape[0]: in_width
   - psize: height and width of each patch
   - pstride: stride of each patch
-* return expression type:  ```Tensor<xpu,2>```, with ```shape[1]: in_channel*psize*psize  shape[0]: out_height*out_width```,  is Mapper expression
+* return expression type:  ```Tensor<xpu,2>```, with ```shape[1]=in_channel*psize*psize  shape[0]=out_height*out_width```,  is Mapper expression
   - ```out_height = ( in_height - psize ) / pstride + 1```
   - ```out_width  = ( in_width - psize ) / pstride + 1```
 ```c++
-void ExampleSumAllExceptDim( void ){
-    Tensor<cpu,2> src = NewTensor<cpu>( Shape2(3,2), 1.0f );
-    Tensor<cpu,1> dst = NewTensor<cpu>( Shape1(2), 1.0f );
-    dst += sum_rows( src + 1.0f );
-    // dst[0] = 1.0 + 3.0 *(1.0+1.0) = 7.0
-    ...
+void ExampleUnpackPatch2Col( void ){
+    
+    xmat = unpack_patch2col( ximg, ksize, stride );
 }
 ```
