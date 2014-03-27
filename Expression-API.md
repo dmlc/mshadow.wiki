@@ -66,6 +66,7 @@ List of functions:
 * [sum_rows](#sum_rows): special case of sumall_except_dim<0>, sum of rows in the matrix
 * [unpack_patch2col](#unpack_patch2col): unpack local (overlap) patches of image to column of mat, can be used to implement convolution
 * [pack_col2patch](#pack_col2patch): reverse operation of unpack_patch2col, can be used to implement deconvolution
+
 ======
 ##### reshape  
 * ```reshape( Tensor<xpu,dim> src, Shape<dimdst> oshape )```
