@@ -62,8 +62,9 @@ List of functions:
 * [reshape](#reshape): reshapes a tensor to another shape, number of content must be same
 * [broadcast<?>](#broadcast): replicate a 1 dimension tensor in certain dimension
 * [repmat](#repmat), special case of broadcast<0>: repeat vector over rows to form a matrix
-* [sumall_except_dim<?>](#sumall_except_dim), sum over all the dimensions, except the dimension specified in template parameter
-* [sum_rows](#sum_rows), special case of sumall_except_dim<0>, sum of rows in the matrix
+* [sumall_except_dim<?>](#sumall_except_dim): sum over all the dimensions, except the dimension specified in template parameter
+* [sum_rows](#sum_rows): special case of sumall_except_dim<0>, sum of rows in the matrix
+* [unpack_patch2col](#unpack_patch2col): unpack local (overlap) patches of image to column of mat, can be used to implement convolution
 
 ======
 ##### reshape  
@@ -143,6 +144,26 @@ void ExampleSumAllExceptDim( void ){
   - src: input mapper  expression
 * return expression type:  ```Tensor<xpu,1>```, with ```shape=(src.shape[0])```,  is Complex expression
 * Syntax: ```dst [sv] [scale*] sum_rows( src ) , <sv> can be =,+=,-=,*=,/=````
+```c++
+void ExampleSumRows( void ){
+    Tensor<cpu,2> src = NewTensor<cpu>( Shape2(3,2), 1.0f );
+    Tensor<cpu,1> dst = NewTensor<cpu>( Shape1(2), 1.0f );
+    dst += sum_rows( src + 1.0f );
+    // dst[0] = 1.0 + 3.0 *(1.0+1.0) = 7.0
+    ...
+}
+```
+======
+##### unpack_patch2col
+* ```unpack_patch2col( Tensor<xpu,3> img, int psize, int pstride ) ````
+* sum of rows in the matrix
+* input parameters:
+  - img: source image; shape[2]:  in_channels, shape[1]: in_height, shape[0]: in_width
+  - psize: height and width of each patch
+  - pstride: stride of each patch
+* return expression type:  ```Tensor<xpu,2>```, with ```shape[1]: in_channel*psize*psize  shape[0]: out_height*out_width```,  is Mapper expression
+  - ```out_height = ( in_height - psize ) / pstride + 1```
+  - ```out_width  = ( in_width - psize ) / pstride + 1```
 ```c++
 void ExampleSumAllExceptDim( void ){
     Tensor<cpu,2> src = NewTensor<cpu>( Shape2(3,2), 1.0f );
