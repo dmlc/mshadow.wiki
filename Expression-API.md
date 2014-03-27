@@ -54,10 +54,10 @@ void Backprop( Tensor<xpu,2> gradin, const Tensor<xpu,2> &gradout, const Tensor<
 ```
 ### Other Extensions
 In the following detailed descriptions, we will use ```Tensor<xpu,dim>``` to refer to any Tensor with device any device and dimension. ```xpu```, ```dim```, are template parameters that we hide.
-* [reshape](#reshape), reshapes a tensor to another shape, number of content must be same
-* [broadcast<?>](#broadcast), replicate a 1 dimension tensor in certain dimension
-* [repmat](#repmat), special case of broadcast<0>, repeat 1d tensor over rows
-
+* [reshape](#reshape): reshapes a tensor to another shape, number of content must be same
+* [broadcast<?>](#broadcast): replicate a 1 dimension tensor in certain dimension
+* [repmat](#repmat), special case of broadcast<0>: repeat vector over rows to form a matrix
+* [sumall_except_dim<?>](#sumall_except_dim), sum over all the dimensions, except the dimension specified in template parameter
 ======
 ##### reshape  
 * ```reshape( Tensor<xpu,dim> src, Shape<dimdst> oshape )```
@@ -85,7 +85,7 @@ void ExampleReshape( void ){
 * return expression type: ```Tensor<xpu,dimdst>```, ```shape=oshape```, is  Mapper expression 
 ```c++
 void ExampleBroadcast( void ){
-    Tensor<cpu,1> dst= NewTensor<cpu>( Shape2(2,3) );
+    Tensor<cpu,2> dst= NewTensor<cpu>( Shape2(2,3) );
     Tensor<cpu,1> src = NewTensor<cpu>( Shape1(2), 1.0f );
     src[0] = 2.0f; src[1] = 1.0f;
     dst = broadcast<1>( src, dst.shape );
@@ -103,11 +103,28 @@ void ExampleBroadcast( void ){
 * return expression type:  ```Tensor<xpu,2>```, with ```shape=(nrows,src.shape[0])```,  is Mapper expression
 ```c++
 void ExampleRepmat( void ){
-    Tensor<cpu,1> dst= NewTensor<cpu>( Shape2(3,2) );
+    Tensor<cpu,2> dst= NewTensor<cpu>( Shape2(3,2) );
     Tensor<cpu,1> src = NewTensor<cpu>( Shape1(2), 1.0f );
     src[0] = 2.0f; src[1] = 1.0f;
     dst = repmat<1>( src, 3 );
     // dst[0][0] = 2, dst[0][1] = 1; dst[1][0]=2, dst[1][1] = 1
+    ...
+}
+```
+
+##### sumall_except_dim
+* ```sumall_except_dim<dimkeep>( Tensor<xpu,dim> src ) ````
+* a sum over all dimensions, except dimkeep
+* input parameters:
+  - src: input tensor
+* return expression type:  ```Tensor<xpu,1>```, with ```shape=(src.shape[dimkeep])```,  is Complex expression
+* Syntax: ```dst [op] [scale*] sumall_except_dim<dimkeep>( Tensor<xpu,dim> src ) ````
+```c++
+void ExampleSumAllExceptDim( void ){
+    Tensor<cpu,3> src = NewTensor<cpu>( Shape3(2,3,2), 1.0f );
+    Tensor<cpu,1> dst = NewTensor<cpu>( Shape1(3), 1.0f );
+    dst += sum_all_except<1>( src );
+    // dst[0] = 1.0f + 4.0f = 5.0f
     ...
 }
 ```
