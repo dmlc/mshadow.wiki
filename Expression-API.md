@@ -161,7 +161,6 @@ void ExampleSumRows( void ){
    - output; shape[1]: out_channels, shape[0]: out_height*out_width
    - out_height = ( in_height - psize ) / pstride + 1 
    - out_width  = ( in_width - psize ) / pstride + 1
-* sum of rows in the matrix
 * input parameters:
   - img: source image; shape[2]:  in_channels, shape[1]: in_height, shape[0]: in_width
   - psize: height and width of each patch
@@ -177,5 +176,28 @@ void ExampleCovolution( Tensor<cpu,3> dst, Tensor<cpu,3> src, Tensor<cpu,2> weig
     tmp_col = unpack_patch2col( src, ksize, stride );
     tmp_dst = dot( weight, tmp_col );
     dst = reshape( tmp_dst, dst.shape );
+}
+```
+
+======
+##### pack_col2patch
+* ```pack_col2patch( Tensor<xpu,2> mat, Shape<3> imshape, int psize, int pstride ) ````
+* reverse operation of unpack_patch2col, can be used to implement deconvolution
+* input parameters:
+  - mat: source mat, same shape as output of unpack_patch2col
+  - imshape: shape of target image
+  - psize: height and width of each patch
+  - pstride: stride of each patch
+* return expression type:  ```Tensor<xpu,3>```, with ```shape[1]=imshape```,  is Mapper expression
+```c++
+void ExampleDecovolution( Tensor<cpu,3> bottom, Tensor<cpu,3> top, Tensor<cpu,2> weight, int ksize, int stride ){
+    int o_height = (bottom.shape[1]- ksize) / stride + 1;
+    int o_width  = (bottom.shape[0]- ksize) / stride + 1;
+    utils::Assert( weight.shape[1] == bottom.shape[3]*ksize*ksize );
+    TensorContainer<cpu,2> tmp_col( Shape2( bottom.shape[3]*ksize*ksize, o_height*o_width ) ); 
+    TensorContainer<cpu,2> tmp_dst( Shape2( weight.shape[1], o_height*o_width ) ); 
+    tmp_dst = reshape( top, tmp_dst.shape );
+    tmp_col = dot( weight.T(), tmp_dst );
+    bottom = reshape( tmp_col, bottom.shape );
 }
 ```
