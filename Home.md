@@ -22,6 +22,6 @@ This is the documentation for mshadow: A Lightweight CPU/GPU Matrix/Tensor Templ
 * Package dependency: mshadow will need MKL or other CBLAS to do matrix multiplication. The package dependencies can be customized via macros in  [mashadow/tensor_base.h](../blob/master/mshadow/tensor_base.h), examples:
    - To compile with CBLAS(ATLAS), add -DMSHADOW_USE_MKL=0 -DMSHADOW_USE_CBLAS=0 to CFLAGS
    - To compile without CUDA, and only use cpu mode, add -DMSHADOW_USE_CUDA=0 to CFLAGS
-
+   - To only use element-wise operations, and remove dependency on all packages, add  -DMSHADOW_STAND_ALONE=1 to CFLAGS
 
 
