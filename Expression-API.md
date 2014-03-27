@@ -157,8 +157,8 @@ void ExampleSumRows( void ){
 ##### unpack_patch2col
 * ```unpack_patch2col( Tensor<xpu,3> img, int psize, int pstride ) ````
 * unpack local (overlap) patches of image to column of mat, can be used to implement convolution, after getting unpacked mat, we can use: ```output = dot( weight, mat )``` to get covolved results, the relations:
-   - weight; shape[1]: out_channel, shape[0]: ichannel*psize*psize
-   - output; shape[1]: out_channel, shape[0]: out_height*out_width
+   - weight; shape[1]: out_channels, shape[0]: in_channels*psize*psize
+   - output; shape[1]: out_channels, shape[0]: out_height*out_width
    - out_height = ( in_height - psize ) / pstride + 1 
    - out_width  = ( in_width - psize ) / pstride + 1
 * sum of rows in the matrix
@@ -166,10 +166,16 @@ void ExampleSumRows( void ){
   - img: source image; shape[2]:  in_channels, shape[1]: in_height, shape[0]: in_width
   - psize: height and width of each patch
   - pstride: stride of each patch
-* return expression type:  ```Tensor<xpu,2>```, with ```shape[1]=in_channel*psize*psize  shape[0]=out_height*out_width```,  is Mapper expression`
+* return expression type:  ```Tensor<xpu,2>```, with ```shape[1]=in_channel*psize*psize  shape[0]=out_height*out_width```,  is Mapper expression
 ```c++
-void ExampleUnpackPatch2Col( void ){
-    
-    xmat = unpack_patch2col( ximg, ksize, stride );
+void ExampleCovolution( Tensor<cpu,3> dst, Tensor<cpu,3> src, Tensor<cpu,2> weight, int ksize, int stride ){
+    int o_height = (src.shape[1]- ksize) / stride + 1;
+    int o_width  = (src.shape[0]- ksize) / stride + 1;
+    utils::Assert( weight.shape[1] == src.shape[3]*ksize*ksize );
+    TensorContainer<cpu,2> tmp_col( Shape2( src.shape[3]*ksize*ksize, o_height*o_width ) ); 
+    TensorContainer<cpu,2> tmp_dst( Shape2( weight.shape[1], o_height*o_width ) ); 
+    tmp_col = unpack_patch2col( src, ksize, stride );
+    tmp_dst = dot( weight, tmp_col );
+    dst = reshape( tmp_dst, dst.shape );
 }
 ```
