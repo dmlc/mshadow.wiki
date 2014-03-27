@@ -156,14 +156,17 @@ void ExampleSumRows( void ){
 ======
 ##### unpack_patch2col
 * ```unpack_patch2col( Tensor<xpu,3> img, int psize, int pstride ) ````
+* unpack local (overlap) patches of image to column of mat, can be used to implement convolution, after getting unpacked mat, we can use: ```output = dot( weight, mat )``` to get covolved results, the relations:
+   - weight; shape[1]: out_channel, shape[0]: ichannel*psize*psize
+   - output; shape[1]: out_channel, shape[0]: out_height*out_width
+   - out_height = ( in_height - psize ) / pstride + 1 
+   - out_width  = ( in_width - psize ) / pstride + 1
 * sum of rows in the matrix
 * input parameters:
   - img: source image; shape[2]:  in_channels, shape[1]: in_height, shape[0]: in_width
   - psize: height and width of each patch
   - pstride: stride of each patch
-* return expression type:  ```Tensor<xpu,2>```, with ```shape[1]=in_channel*psize*psize  shape[0]=out_height*out_width```,  is Mapper expression
-  - ```out_height = ( in_height - psize ) / pstride + 1```
-  - ```out_width  = ( in_width - psize ) / pstride + 1```
+* return expression type:  ```Tensor<xpu,2>```, with ```shape[1]=in_channel*psize*psize  shape[0]=out_height*out_width```,  is Mapper expression`
 ```c++
 void ExampleUnpackPatch2Col( void ){
     
