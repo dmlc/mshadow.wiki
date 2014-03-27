@@ -8,7 +8,7 @@ This is the documentation for mshadow: A Lightweight CPU/GPU Matrix/Tensor Templ
 ### What (documents) to read when using mshadow
 * Basically, all the files ends in ```-inl.hpp, -inl.cuh``` are implementations, and can be ignored if only using mshadow
 * The files ends in ```.h``` are heavily commented with [doxyen format](http://www.doxygen.org/), and can be used to generate the corresponding document 
-* List of useful headers that needed to be included independently, read comments directly, or doxygen generated documents
+* List of useful headers that needed to be included independently, read comments directly, or doxygen generated documents, an online version of doxygen generated documents is [here](http://homes.cs.washington.edu/~tqchen/mshadow)
     - [mashadow/tensor.h](../blob/master/mshadow/tensor.h): core header, contains all data structure, and core functions
     - [mashadow/tensor_random.h](../blob/master/mshadow/tensor_random.h): random number generator
     - [mashadow/tensor_io.h](../blob/master/mshadow/tensor_io.h): utils for save write to binary file
