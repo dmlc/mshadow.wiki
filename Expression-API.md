@@ -52,6 +52,10 @@ void Backprop( Tensor<xpu,2> gradin, const Tensor<xpu,2> &gradout, const Tensor<
     gradin = 2.0 * dot( gradout, netweight.T() );
 }
 ```
+
+Assignment Safety:
+* Element-wise mapping are assign safe, which means, we can write ```A = A * 2 + B```, making lvalue appear in expression.
+
 ### Other Extensions
 Naming conventions:
 * ```Tensor<xpu,dim>``` to refer to any Tensor with device any device and dimension. 
@@ -66,6 +70,9 @@ List of functions:
 * [sum_rows](#sum_rows): special case of sumall_except_dim<0>, sum of rows in the matrix
 * [unpack_patch2col](#unpack_patch2col): unpack local (overlap) patches of image to column of mat, can be used to implement convolution
 * [pack_col2patch](#pack_col2patch): reverse operation of unpack_patch2col, can be used to implement deconvolution
+
+Assignment Safety:
+* Most of the expression in extensions are not assignment safe, which means user should avoid using lvalue in expression. 
 
 ======
 ##### reshape  
