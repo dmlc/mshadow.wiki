@@ -53,7 +53,7 @@ void Backprop( Tensor<xpu,2> gradin, const Tensor<xpu,2> &gradout, const Tensor<
 }
 ```
 
-Assignment Safety:
+####Assignment Safety:
 * Element-wise mapping are assign safe, which means, we can write ```A = A * 2 + B```, making lvalue appear in expression.
 
 ### Other Extensions
@@ -71,7 +71,7 @@ List of functions:
 * [unpack_patch2col](#unpack_patch2col): unpack local (overlap) patches of image to column of mat, can be used to implement convolution
 * [pack_col2patch](#pack_col2patch): reverse operation of unpack_patch2col, can be used to implement deconvolution
 
-Assignment Safety:
+#### Assignment Safety
 * Most of the expression in extensions are not assignment safe, which means user should avoid using lvalue in expression. 
 
 ======
