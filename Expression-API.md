@@ -76,7 +76,7 @@ List of functions:
 
 ======
 ##### reshape  
-* ```reshape( Tensor<xpu,dim> src, Shape<dimdst> oshape )```
+* ```reshape( Expr<xpu,dim> src, Shape<dimdst> oshape )```
 * reshapes a tensor to another shape, total number of elements must be same
 * parameters:
   - src:  input data
