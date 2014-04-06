@@ -126,6 +126,8 @@ void ExampleSigmoid( Tensor<xpu,2> out, const Tensor<xpu,2> &in ){
     }
 }
 ```
+Also note that the defined operation can be **composited into expressions**, not only we can write ```out =F<sigmoid>(in)```, we can also write ```out = F<sigmoid>+2.0``` or ```out = F<sigmoid>(F<sigmoid>(in))```.
+
 There will also be a translated CUDA kernel version that runs in GPU. Check out [example/defop.cpp](../blob/master/example/defop.cpp) for complete example.
 
 ## Example
