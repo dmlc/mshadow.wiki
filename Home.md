@@ -30,5 +30,5 @@ This is the documentation for mshadow: A Lightweight CPU/GPU Matrix/Tensor Templ
    - Create  ```learner.cu``` and ```learner.cpp```, and include ```learner.hpp``` in both file, return ```Learner<cpu>``` in cpp file and ```Learner<gpu>``` in cu using some factory function.
    - Compile cpp file with g++ and cu file with nvcc, and link all together.
    - Example: [CXXNET Project](https://github.com/antinucleon/cxxnet/tree/master/cxxnet/nnet) (checkout cxxnet_nnet .cpp .cu) use this way to create device invariant code using mshadow.
-   - We should note that not using sse does not influence performance of most project, if the project's major computation is matrix multiplication, which translated to optimized MKL, or if you simply care about performance in GPU.  
+   - We should note that not using sse will not hamper performance of most projects, since most ML project's major computation is matrix multiplication, which translated to optimized MKL in mshadow.
 
