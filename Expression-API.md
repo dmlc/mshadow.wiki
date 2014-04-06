@@ -201,8 +201,8 @@ void ExampleCovolution( Tensor<cpu,3> dst, Tensor<cpu,3> src, Tensor<cpu,2> weig
 void ExampleDecovolution( Tensor<cpu,3> bottom, Tensor<cpu,3> top, Tensor<cpu,2> weight, int ksize, int stride ){
     int o_height = (bottom.shape[1]- ksize) / stride + 1;
     int o_width  = (bottom.shape[0]- ksize) / stride + 1;
-    utils::Assert( weight.shape[1] == bottom.shape[3]*ksize*ksize );
-    TensorContainer<cpu,2> tmp_col( Shape2( bottom.shape[3]*ksize*ksize, o_height*o_width ) ); 
+    utils::Assert( weight.shape[1] == bottom.shape[2]*ksize*ksize );
+    TensorContainer<cpu,2> tmp_col( Shape2( bottom.shape[2]*ksize*ksize, o_height*o_width ) ); 
     TensorContainer<cpu,2> tmp_dst( Shape2( weight.shape[1], o_height*o_width ) ); 
     tmp_dst = reshape( top, tmp_dst.shape );
     tmp_col = dot( weight.T(), tmp_dst );
