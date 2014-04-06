@@ -178,8 +178,8 @@ void ExampleSumRows( void ){
 void ExampleCovolution( Tensor<cpu,3> dst, Tensor<cpu,3> src, Tensor<cpu,2> weight, int ksize, int stride ){
     int o_height = (src.shape[1]- ksize) / stride + 1;
     int o_width  = (src.shape[0]- ksize) / stride + 1;
-    utils::Assert( weight.shape[1] == src.shape[3]*ksize*ksize );
-    TensorContainer<cpu,2> tmp_col( Shape2( src.shape[3]*ksize*ksize, o_height*o_width ) ); 
+    utils::Assert( weight.shape[1] == src.shape[2]*ksize*ksize );
+    TensorContainer<cpu,2> tmp_col( Shape2( src.shape[2]*ksize*ksize, o_height*o_width ) ); 
     TensorContainer<cpu,2> tmp_dst( Shape2( weight.shape[1], o_height*o_width ) ); 
     tmp_col = unpack_patch2col( src, ksize, stride );
     tmp_dst = dot( weight, tmp_col );
