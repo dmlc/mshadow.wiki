@@ -20,9 +20,14 @@ This is the documentation for mshadow: A Lightweight CPU/GPU Matrix/Tensor Templ
 
 ### Use and Customize mshadow
 * Use mshadow: mshadow is a purely template library, include ```#include "mshadow/tensor.h"``` to your code to use the lib
+* Example Makefile: checkout [example/neuralnet/Makefile](../blob/master/example/neuralnet/Makefile) to see how mshadow is compiled
 * Package dependency: mshadow will need MKL or other CBLAS to do matrix multiplication. The package dependencies can be customized via macros in  [mashadow/tensor_base.h](../blob/master/mshadow/tensor_base.h), examples:
    - To compile with CBLAS(ATLAS), add -DMSHADOW_USE_MKL=0 -DMSHADOW_USE_CBLAS=0 to CFLAGS
    - To compile without CUDA, and only use cpu mode, add -DMSHADOW_USE_CUDA=0 to CFLAGS
    - To only use element-wise operations, and remove dependency on all packages, add  -DMSHADOW_STAND_ALONE=1 to CFLAGS
-
+* SSE support: mshadow will use sse2 optimization for simple element-wise operations. However, due to incompatibility of nvcc and emmintrin.h, sse is only supported when not compiling with nvcc. To make use of sse and device invariant code:
+   - Write a implementation in template say ```Learner<xpu>()``` in ```learner.hpp```
+   - Create  ```learner.cu``` and ```learner.cpp```, and include ```learner.hpp``` in both file, return ```Learner<cpu>``` in cpp file and ```Learner<gpu>``` in cu using some factory function.
+   - Compile cpp file with g++ and cu file with nvcc, and link all together.
+   - Example: (CXXNET Project)[https://github.com/antinucleon/cxxnet/tree/master/cxxnet/nnet](checkout cxxnet_nnet .cpp .cu) use this way to create device invariant code using mshadow.
 
