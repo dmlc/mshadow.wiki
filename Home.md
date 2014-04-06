@@ -5,6 +5,7 @@ This is the documentation for mshadow: A Lightweight CPU/GPU Matrix/Tensor Templ
 * [Expression API](Expression API) gives a list of expressions supported in mshadow
 * Read rest part of this page for other information.
 * Example codes are in [example](../blob/master/example/)
+
 ### What (documents) to read when using mshadow
 * Basically, all the files ends in ```-inl.hpp, -inl.cuh``` are implementations, and can be ignored if only using mshadow
 * The files ends in ```.h``` are heavily commented with [doxyen format](http://www.doxygen.org/), and can be used to generate the corresponding document 
