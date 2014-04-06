@@ -131,7 +131,7 @@ Also note that the defined operation can be **composited into expressions**, not
 There will also be a translated CUDA kernel version that runs in GPU. Check out [example/defop.cpp](../blob/master/example/defop.cpp) for complete example.
 
 ## Example
-The following code is from [example/basic.cpp](../blob/master/example/basic.cpp), that illustrate basic usage of mshadow:
+The following code is from [example/basic.cpp](../blob/master/example/basic.cpp), that illustrate basic usage of mshadow. Read other examples in  [example](../blob/master/example/)
 
 ```c++
 // header file to use mshadow
