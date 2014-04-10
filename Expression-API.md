@@ -213,7 +213,7 @@ void ExampleDecovolution( Tensor<cpu,3> bottom, Tensor<cpu,3> top, Tensor<cpu,2>
 
 ======
 ##### pool
-* ```pool<Reducer>(Expr<xpu, 3> img, [Shape<2>,] int ksize, int kstride)```
+* ```pool<Reducer>(Expr<xpu, dim> img, [Shape<2> pshape,] int ksize, int kstride)```
 * Pooling on image with specify kernel size and stride, can be used to implement max pooilng and other pooling layer
 * input parameters:
   - Reducer: operation can be max or sum
@@ -221,16 +221,35 @@ void ExampleDecovolution( Tensor<cpu,3> bottom, Tensor<cpu,3> top, Tensor<cpu,2>
   - [option] Shape<2> pshape, output shape
   - ksize: height and width of each patch
   - kstride: stride of each patch
-* return expression:  ```Tensor<xpu,dim>```, with ```shape[2]=in_channel, shape[1]=(out_height - ksize) / kstride + 1, shape[0]=(out_width - ksize) / kstride + 1```,  is Mapper expression or expression in pshape
+* return expression:  ```Tensor<xpu, dim>```, with ```shape[0]=in_channel, shape[1]=(out_height - ksize) / kstride + 1, shape[2]=(out_width - ksize) / kstride + 1```,  is Mapper expression or expression in pshape
 ```c++
-void ExampleMaxPooling(Tensor<xpu, 3> &data, Tensor<xpu, 3> &pooled, int ksize, int stride) {
+void ExampleMaxPooling(Tensor<cpu, 3> &data, Tensor<cpu, 3> &pooled, int ksize, int stride) {
+    TensorContainer<cpu, 3> pooled(Shape3((data.shape[2] - ksize) / kstride + 1), (data.shape[1] - ksize) / kstride + 1), data.shape[0]);
     pooled = pool<red::maximum>(data, ksize, stride);
 }
 ```
 
 ======
 ##### unpool
+* ```unpool<Reducer>(Tensor<xpu, 4> data_src, Tensor<xpu, 4> data_pooled, Tensor<xpu, 4> grad_pooled, int ksize, int kstride)```
+* Unpooling on image with specify kernel size and stride, can be used to implement backprop of max pooilng and other pooling layer
+* input parameters:
+  - Reducer: operation can be max or sum
+  - data_src: source image batch. shape[0]:  in_channels, shape[2]: in_height, shape[2]: in_width, shape[3]: batch size
+  - data_pooled: pooled image batch. 
+  - grad_pooled: gradient of upper layer
+  - ksize: height and width of each patch
+  - kstride: stride of each patch
+* return:
+  Expression, same shape to data_src
+```c++
+void ExampleMaxUnpooling(Tensor<cpu, 4> &data_src, Tensor<cpu, 4> &data_pooled, Tensor<cpu, 4> &grad_pooled, int ksize, int kstride) {
+    TensorContainer<cpu, 4> grad(Shape4(data_src[3], data_src[2], data_src[1], data_src[0]));
+    grad = unpool<red::maximum>(data_src, data_pooled, grad_pooled, ksize, kstride);
+}
 
+
+```
 
 ======
 ##### pad
