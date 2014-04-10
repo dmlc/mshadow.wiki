@@ -8,7 +8,7 @@ weight =  - eta * ( grad + lambda * weight )
 Where weight and grad are a vector of length ```n```. When you choose C++ as your programming language, I guess the major concern is efficiency. There is one principle that is important and used in most C/C++ programs:
 * Pre-allocate necessary memory, **no temporal memory allocation** during running.
 
-An example code reflecting the principle should be like
+An example code is like
 ```c++
 void UpdateWeight (const float *grad, float eta, float lambda, int n, float *weight){
     for( int i = 0; i < n; ++i ){
@@ -16,6 +16,6 @@ void UpdateWeight (const float *grad, float eta, float lambda, int n, float *wei
     }
 } 
 ``` 
-
+The function takes the pre-allocated space grad, and weight, and run the calculation.
 
 #####
