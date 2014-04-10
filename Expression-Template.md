@@ -55,7 +55,7 @@ An alternative, more effective way is only overload operator+=, operator-=, whic
 #### Lazy Evaluation
 Let us think why we need temporal memory allocation when doing operator+. This  because we *do not know* the target that will be assigned to in operator+, otherwise we could have directly storing into target memory instead of temporal memory. 
 
-What if we can know the target? The following code from [example/exp-template/exp_lazy.cpp](../blob/master/example/exp-template/exp_lazy.cpp) achieves this. 
+What if we can know the target? The following code ([example/exp-template/exp_lazy.cpp](../blob/master/example/exp-template/exp_lazy.cpp) ) achieves this. 
 ```c++
 #include <cstdio>
 // Example Lazy evaluation code
