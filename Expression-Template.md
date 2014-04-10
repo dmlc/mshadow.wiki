@@ -25,16 +25,27 @@ void UpdateWeight (const Vec& grad, float eta, float lambda, Vec& weight){
 The answer is yes, but not by the most obvious solution.
 #### A Naive Bad Solution
 ```c++
-class Vec{
-public:
+// Naive solution for vector operation overloading 
+struct Vec {
+    int len;
+    float* dptr;
     Vec (int len):len(len){ 
         dptr = new float[ len ];
     }
+    Vec (const Vec& src):len(src.len){
+        dptr = new float[len];
+        memcpy( dptr, src.dptr, sizeof(float)*len ); 
+    }
     ~Vec (void){ delete dptr; }
-private:
-    float* dptr;
-    int len;
 };
+
+inline Vec operator+ (const Vec& lhs, const Vec& rhs){
+    Vec res(lhs.len);
+    for( int i = 0; i < lhs.len; ++i ){
+        res.dptr[i] = lhs.dptr[i] + rhs.dptr[i]; 
+    } 
+    return res;
+} 
 ```
 
 #### Lazy Evaluation
