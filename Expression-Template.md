@@ -82,4 +82,4 @@ inline BinaryAddExp operator+ (const Vec& lhs, const Vec& rhs){
     return BinaryAddExp(lhs, rhs);
 } 
 ```
-The idea is that we do not actually do computation in operator+, but only return a expression structure (like abstract syntax tree), and when we overload operator=, we see the target, as well as all the operands.
+The idea is that we do not actually do computation in operator+, but only return a expression structure (like abstract syntax tree), and when we overload operator=, we see the target, as well as all the operands, and we can run computation without introducing extra memory!
