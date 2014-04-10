@@ -53,3 +53,28 @@ If we add more operator overloading in the same style, we can get the effect we 
 An alternative, more effective way is only overload operator+=, operator-=, which can be implemented without temporal memory allocation. But this limits the equations we can write.
 
 #### Lazy Evaluation
+```c++
+// Naive solution for vector operation overloading 
+struct Vec;
+
+struct BinaryAddExp{
+    const Vec& lhs;
+    const Vec& rhs;
+    BinaryAddExp( const Vec& lhs, const Vec& rhs ):lhs(lhs),rhs(rhs){}
+};
+
+struct Vec {
+    int len;
+    float* dptr;
+    inline Vec& operator=( const BinaryAddExp& src ){
+        for( int i=0; i< src.lhs.len; ++ i ){
+            dptr[i] = src.lhs.dptr[i] + src.rhs.dptr[i];
+        }
+        return *this;
+    }
+};
+
+inline BinaryAddExp operator+ (const Vec& lhs, const Vec& rhs){
+    return BinaryAddExp(lhs, rhs);
+} 
+```
