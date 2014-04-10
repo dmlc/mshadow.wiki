@@ -37,7 +37,7 @@ struct Vec {
         dptr = new float[len];
         memcpy( dptr, src.dptr, sizeof(float)*len ); 
     }
-    ~Vec (void){ delete dptr; }
+    ~Vec (void){ delete []dptr; }
 };
 
 inline Vec operator+ (const Vec& lhs, const Vec& rhs){
