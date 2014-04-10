@@ -3,6 +3,7 @@ This is the documentation for mshadow: A Lightweight CPU/GPU Matrix/Tensor Templ
 ### Getting started
 * Read [Tutorial](Tutorial) to get started, understand data structures, and basic usages.
 * [Expression API](Expression API) gives a list of expressions supported in mshadow
+* Tutorial of [Expression Template](Expression Template) shows how mshadow works
 * Read rest part of this page for other information.
 * Example codes are in [example](../blob/master/example/)
 
