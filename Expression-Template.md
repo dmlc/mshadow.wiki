@@ -24,6 +24,7 @@ void UpdateWeight (const Vec& grad, float eta, float lambda, Vec& weight){
 ```
 The answer is yes, but not by the most obvious solution.
 #### A Naive Bad Solution
+Let us first take a look at a most straight forward solution: operator overloading.
 ```c++
 // Naive solution for vector operation overloading 
 struct Vec {
