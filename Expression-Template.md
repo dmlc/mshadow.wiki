@@ -52,6 +52,8 @@ If we add more operators overloading in the same style, we can get the effect we
 
 An alternative, more effective way is only overload operator+=, operator-=, which can be implemented without temporal memory allocation. But this limits the equations we can write.
 
+We will discuss why we still need expression template although C++11 provides move assignment operator and rvalue reference at the end of this tutorial. 
+
 #### Lazy Evaluation
 Let us think why we need temporal memory allocation when doing operator+. This is because we *do not know* the target that will be assigned to in operator+, otherwise we could have directly storing into target memory instead of temporal memory. 
 
