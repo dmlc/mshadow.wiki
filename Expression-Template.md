@@ -195,7 +195,7 @@ Expression template in mshadow use the same key points as we introduced in the t
     - Besides element-wise expressions, we also want to support sugars such as ```A=dot(B.T(),C)```,  again, lazy evaluation is used and no extra memory is allocated.
 * Type checking and array length checking.
 
-If you are interested in the code, you can read:
+If you are interested in the code, you can check out the following codes:
 * [mshadow/tensor_expr.h](../blob/master/mshadow/tensor_expr.h) defines expression and expression constructions
 * [mshadow/tensor_expr_engine-inl.hpp](../blob/master/mshadow/tensor_expr_engine-inl.hpp) defines expression evaluations
 * [mshadow/tensor_cpu-inl.hpp](../blob/master/mshadow/tensor_cpu-inl.hpp), read MapPlan and MapExp, which defines how element-wise expression is evaluated in CPU code.
