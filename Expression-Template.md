@@ -184,4 +184,14 @@ Up to this point, you should have understand basic ideas how it works:
 * Due to template and inlining, writing expressions are as efficient as if we directly write a for loop to implement the update rule:) So write expressions when you write machine learning codes, and focus your energy on the algorithm part that matters.
 
 =
-#### Separate Expression and its Evaluation
+###  The Expression Template in MShadow
+Expression template in mshadow use the same key points as we introduced in the tutorial, with some minor differences:
+* We separate evaluation code from expression construction and composition code.  
+    - Instead of putting Eval in Exp class. A Plan class is created from expression, and used to evaluate the result. 
+    - This allows us to put less variables in Plan, for example, we do not need array length when we evaluate a data.
+    - One important reason is CUDA kernel can not take class with const references 
+    - This design choice is debatable, but we find it is useful so far.
+* Lazy support for complex are different kinds of evaluation strategy
+    - Besides element-wise expressions, we also want to support sugars such as ```A=dot(B.T(),C)```,  again, lazy evaluation is used and no extra memory is allocated.
+* Type checking and array length checking.
+
