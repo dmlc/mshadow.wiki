@@ -2,6 +2,6 @@ This page explains how mshadow works. The main trick behind mshadow is called Ex
 
 ##### How to write efficient C++/C update rule for machine learning
 Before we start, let us think of the question above. When you choose C++ as your programming language, I guess the major concern is efficiency. There is one principle that is important:
-* Pre-allocate necessary memory, no temporal memory allocation during running.
+* Pre-allocate necessary memory, **no temporal memory allocation** during running.
 
 #####
