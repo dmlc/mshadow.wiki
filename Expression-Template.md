@@ -23,5 +23,18 @@ void UpdateWeight (const Vec& grad, float eta, float lambda, Vec& weight){
 } 
 ```
 The answer is yes, but not by the most obvious solution.
+##### A Naive Bad Solution
+```c++
+class Vec{
+public:
+    Vec (int len):len(len){ 
+        dptr = new float[ len ];
+    }
+    ~Vec (void){ delete dptr; }
+private:
+    float* dptr;
+    int len;
+};
+```
 
 ##### Lazy Evaluation
