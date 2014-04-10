@@ -1,6 +1,6 @@
 This page explains how mshadow works. The main trick behind mshadow is called Expression Template, we will explain how this technique is used in mshadow, and how it will affect the performance of compiled code. Expression template is the major trick behind the C++ matrix libraries such as Eigen, GSL.
 
-##### How to write efficient C++/C update rule for machine learning
+#### How to write efficient C++/C update rule for machine learning
 Before we start, let us think of the question above. Assume we want to write down the update rule
 ```
 weight =  - eta * ( grad + lambda * weight )
@@ -23,7 +23,7 @@ void UpdateWeight (const Vec& grad, float eta, float lambda, Vec& weight){
 } 
 ```
 The answer is yes, but not by the most obvious solution.
-##### A Naive Bad Solution
+#### A Naive Bad Solution
 ```c++
 class Vec{
 public:
@@ -37,4 +37,4 @@ private:
 };
 ```
 
-##### Lazy Evaluation
+#### Lazy Evaluation
