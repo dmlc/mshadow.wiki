@@ -5,8 +5,15 @@ Before we start, let us think of the question above. Assume we want to write dow
 ```
 weight =  - eta * ( grad + lambda * weight )
 ```
-When you choose C++ as your programming language, I guess the major concern is efficiency. There is one principle that is important and used in most C/C++ programs:
+Where weight and grad are a vector of length ```n```. When you choose C++ as your programming language, I guess the major concern is efficiency. There is one principle that is important and used in most C/C++ programs:
 * Pre-allocate necessary memory, **no temporal memory allocation** during running.
-
+An example code reflecting the principle should be like
+```c++
+void UpdateWeight (const float *grad, float eta, float lambda, int n, float *weight){
+    for( int i = 0; i < n; ++i ){
+        weight[i] =  - eta * ( grad[i] + lambda * weight[i] );
+    }
+} 
+``` 
 
 #####
