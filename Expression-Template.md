@@ -199,4 +199,7 @@ If you are interested in the code, you can check out the following codes:
 * [mshadow/tensor_expr.h](../blob/master/mshadow/tensor_expr.h) defines expression and expression constructions
 * [mshadow/tensor_expr_engine-inl.hpp](../blob/master/mshadow/tensor_expr_engine-inl.hpp) defines expression evaluations
 * [mshadow/tensor_cpu-inl.hpp](../blob/master/mshadow/tensor_cpu-inl.hpp), read MapPlan and MapExp, which defines how element-wise expression is evaluated in CPU code.
-
+#### Notes
+* Expression Template and C++11: in C++11, move constructor can be used to save repetitive allocation memory, which removes some need to expression template. However, the space still need to be allocated at least once. 
+   - This only removes the need of expression template then expression generate space, say dst = A+B+C, dst does not contain space allocated before assignment.
+   - If we want to keep the syntax that everything is pre-allocated, and expression executes without memory allocation(which is what we did in mshadow), we still need expression template.
