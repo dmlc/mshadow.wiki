@@ -171,5 +171,7 @@ int main( void ){
     return 0;
 }
 ```
+The key idea of the code is the template ```Exp<SubType>``` takes type of its derived class as template argument, so it can convert itself to the SubType via ```self()```. This Allows 
+
 #### Separate Expression and its Evaluation
  
