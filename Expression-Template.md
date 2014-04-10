@@ -22,6 +22,6 @@ void UpdateWeight (const Vec& grad, float eta, float lambda, Vec& weight){
     weight =  - eta * ( grad + lambda * weight );
 } 
 ```
-The answer is yes.
+The answer is yes, but not by the most obvious solution.
 
 ##### Lazy Evaluation
