@@ -98,7 +98,9 @@ int main( void ){
     return 0;
 }
 ```
-The idea is that we do not actually do computation in operator+, but only return a expression structure (like abstract syntax tree), and when we overload operator=, we see the target, as well as all the operands, and we can run computation without introducing extra memory!
+The idea is that we do not actually do computation in operator+, but only return a expression structure (like abstract syntax tree), and when we overload operator=, we see the target, as well as all the operands, and we can run computation without introducing extra memory! Similarly, we can define a DotExp and lazily evaluate at operator=, and redirect matrix(vector) multiplications to BLAS.
+
+
 #### More Lengthy Expressions and Expression Template
 By using lazy evaluation, we are cool by avoiding temporal memory allocations. But the function of the code is limited:
 * We can only write ```A=B+C```, how about more length expressions.
@@ -171,7 +173,10 @@ int main( void ){
     return 0;
 }
 ```
-The key idea of the code is the template ```Exp<SubType>``` takes type of its derived class as template argument, so it can convert itself to the SubType via ```self()```. This Allows 
+The key idea of the code is the template ```Exp<SubType>``` takes type of its derived class as template argument, so it can convert itself to the SubType via ```self()```.  BinaryAddExp now is a template class that can composite expressions together, like a template version of Composite pattern. The evaluation is done through function Eval, which is done in a recursive way in BinaryAddExp.
+* Due to inlining, the function calls of Eval in operator= will be compiled into ```B.dptr[i]+C.dptr[i]+C.dptr[i]``` in compile time.
+* 
+
 
 #### Separate Expression and its Evaluation
  
