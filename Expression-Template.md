@@ -16,6 +16,12 @@ void UpdateWeight (const float *grad, float eta, float lambda, int n, float *wei
     }
 } 
 ``` 
-The function takes the pre-allocated space grad, and weight, and run the calculation.
+The function takes the pre-allocated space grad, and weight, and run the calculation. Writing these functions are simple, however, it can be annoying when we write them repeatedly. So the question is, can we write as follows, and get same performance as previous code?
+```c++
+void UpdateWeight (const Vec& grad, float eta, float lambda, Vec& weight){
+    weight =  - eta * ( grad + lambda * weight );
+} 
+```
+The answer is yes.
 
-#####
+##### Lazy Evaluation
