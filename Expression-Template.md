@@ -102,7 +102,7 @@ The idea is that we do not actually do computation in operator+, but only return
 #### More Lengthy Equations and Expression Template
 By using lazy evaluation, we are cool by avoiding temporal memory allocations. But the function of the code is limited:
 * We can only write ```A=B+C```, how about more length expressions.
-* When we add more expression, we need to write more operator= to resolve these.
+* When we add more expression, we need to write more operator= to evaluate each equations.
 
 Here is where the magic of template programming comes to rescue. The following code([example/exp-template/exp_template.cpp](../blob/master/example/exp-template/exp_template.cpp)), which is a bit more lengthy, also allows you to write lengthy equations.
 ```c++
@@ -171,3 +171,5 @@ int main( void ){
     return 0;
 }
 ```
+#### Separate Expression and its Evaluation
+ 
