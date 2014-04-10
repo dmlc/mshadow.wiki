@@ -103,17 +103,21 @@ The idea is that we do not actually do computation in operator+, but only return
 ```c++
 // Example code, expression template, and more length equations
 // for simplicity, we use struct and make all members public
+
 #include <cstdio>
 
 // this is expression, all expressions must inheritate it, and put their type in subtype
 template<typename SubType>
 struct Exp{
-    // returns const reference of 
+    // returns const reference of the actual type of this expression
     inline const SubType& self(void) const{
         return *static_cast<const SubType*>(this);
     }
 };
 
+// binary add expression
+// note how it is inheritates from Exp
+// and put its own type into the template argument
 template<typename TLhs, typename TRhs>
 struct BinaryAddExp: public Exp< BinaryAddExp<TLhs,TRhs> >{
     const TLhs& lhs;
