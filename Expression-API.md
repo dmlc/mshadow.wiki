@@ -213,7 +213,7 @@ void ExampleDecovolution( Tensor<cpu,3> bottom, Tensor<cpu,3> top, Tensor<cpu,2>
 
 ======
 ##### pool
-* ```pool<Reducer>(Expr<xpu, 3> img, int ksize, int kstride)```
+* ```pool<Reducer>(Expr<xpu, 3> img, [Shape<2>,] int ksize, int kstride)```
 * Pooling on image with specify kernel size and stride, can be used to implement max pooilng and other pooling layer
 * input parameters:
   - Reducer: operation can be max or sum
@@ -221,9 +221,11 @@ void ExampleDecovolution( Tensor<cpu,3> bottom, Tensor<cpu,3> top, Tensor<cpu,2>
   - [option] Shape<2> pshape, output shape
   - ksize: height and width of each patch
   - kstride: stride of each patch
-* return expression:  ```Tensor<xpu,dim>```, with ```shape[2]=in_channel, shape[1]=(out_height - ksize) / kstride + 1, shape[0]=(out_width - ksize) / kstride + 1```,  is Mapper expression
+* return expression:  ```Tensor<xpu,dim>```, with ```shape[2]=in_channel, shape[1]=(out_height - ksize) / kstride + 1, shape[0]=(out_width - ksize) / kstride + 1```,  is Mapper expression or expression in pshape
 ```c++
-tmp_ = pool<op::maximum>(data, pshape, ksize, param_.stride);
+void ExampleMaxPooling(Tensor<xpu, 3> &data, Tensor<xpu, 3> &pooled, int ksize, int stride) {
+    pooled = pool<red::maximum>(data, ksize, stride);
+}
 ```
 
 ======
