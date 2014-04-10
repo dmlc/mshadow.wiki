@@ -174,8 +174,8 @@ int main( void ){
 }
 ```
 The key idea of the code is the template ```Exp<SubType>``` takes type of its derived class as template argument, so it can convert itself to the SubType via ```self()```.  BinaryAddExp now is a template class that can composite expressions together, like a template version of Composite pattern. The evaluation is done through function Eval, which is done in a recursive way in BinaryAddExp.
-* Due to inlining, the function calls of Eval in operator= will be compiled into ```B.dptr[i]+C.dptr[i]+C.dptr[i]``` in compile time.
-* 
+* Due to inlining, the function calls of ```src.Eval(i)``` in ```operator=``` will be compiled into ```B.dptr[i]+C.dptr[i]+C.dptr[i]``` in compile time.
+* Because of the template 
 
 
 #### Separate Expression and its Evaluation
