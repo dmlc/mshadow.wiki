@@ -5,7 +5,7 @@ Before we start, let us think of the question above. Assume we want to write dow
 ```
 weight =  - eta * ( grad + lambda * weight )
 ```
-Where weight and grad are a vector of length ```n```. When you choose C++ as your programming language, I guess the major concern is efficiency. There is one principle that is important and used in most C/C++ programs:
+Where weight and grad are vectors of length ```n```. When you choose C++ as your programming language, I guess the major concern is efficiency. There is one principle that is important and used in most C/C++ programs:
 * Pre-allocate necessary memory, **no temporal memory allocation** during running.
 
 An example code is like
@@ -48,12 +48,12 @@ inline Vec operator+ (const Vec& lhs, const Vec& rhs){
     return res;
 } 
 ```
-If we add more operator overloading in the same style, we can get the effect we want to write equations instead of loop. However, this kind of approach is inefficient, because temporal memory is allocated and de-allocated during each operation, while we could have do better.
+If we add more operators overloading in the same style, we can get the effect we want to write equations instead of loop. However, this kind of approach is inefficient, because temporal memory is allocated and de-allocated during each operation, while we could have do better.
 
 An alternative, more effective way is only overload operator+=, operator-=, which can be implemented without temporal memory allocation. But this limits the equations we can write.
 
 #### Lazy Evaluation
-Let us think why we need temporal memory allocation when doing operator+. This  because we *do not know* the target that will be assigned to in operator+, otherwise we could have directly storing into target memory instead of temporal memory. 
+Let us think why we need temporal memory allocation when doing operator+. This is because we *do not know* the target that will be assigned to in operator+, otherwise we could have directly storing into target memory instead of temporal memory. 
 
 What if we can know the target? The following code ([example/exp-template/exp_lazy.cpp](../blob/master/example/exp-template/exp_lazy.cpp)) achieves this. 
 ```c++
@@ -106,7 +106,7 @@ By using lazy evaluation, we are cool by avoiding temporal memory allocations. B
 * We can only write ```A=B+C```, how about more length expressions.
 * When we add more expression, we need to write more operator= to evaluate each equations.
 
-Here is where the magic of template programming comes to rescue. The following code([example/exp-template/exp_template.cpp](../blob/master/example/exp-template/exp_template.cpp)), which is a bit more lengthy, also allows you to write lengthy equations.
+Here is where the magic of template programming comes to rescue. The following code ([example/exp-template/exp_template.cpp](../blob/master/example/exp-template/exp_template.cpp)), which is a bit more lengthy, also allows you to write lengthy equations.
 ```c++
 // Example code, expression template, and more length equations
 // for simplicity, we use struct and make all members public
@@ -278,9 +278,9 @@ Expression template in mshadow use the same key points as we introduced in the t
 * We separate evaluation code from expression construction and composition code.  
     - Instead of putting Eval in Exp class. A Plan class is created from expression, and used to evaluate the result. 
     - This allows us to put less variables in Plan, for example, we do not need array length when we evaluate a data.
-    - One important reason is CUDA kernel can not take class with const references 
+    - One important reason is CUDA kernel cannot take class with const references 
     - This design choice is debatable, but we find it is useful so far.
-* Lazy support for complex are different kinds of evaluation strategy
+* Lazy support for complex expressions such as matrix dot product
     - Besides element-wise expressions, we also want to support sugars such as ```A=dot(B.T(),C)```,  again, lazy evaluation is used and no extra memory is allocated.
 * Type checking and array length checking.
 
@@ -290,6 +290,6 @@ If you are interested in the code, you can check out the following codes:
 * [mshadow/tensor_cpu-inl.hpp](../blob/master/mshadow/tensor_cpu-inl.hpp), read MapPlan and MapExp, which defines how element-wise expression is evaluated in CPU code.
 
 #### Notes
-* Expression Template and C++11: in C++11, move constructor can be used to save repetitive allocation memory, which removes some need to expression template. However, the space still need to be allocated at least once. 
+* Expression Template and C++11: in C++11, move constructor can be used to save repetitive allocation memory, which removes some need to expression template. However, the space still needs to be allocated at least once. 
    - This only removes the need of expression template then expression generate space, say dst = A+B+C, dst does not contain space allocated before assignment.
-   - If we want to keep the syntax that everything is pre-allocated, and expression executes without memory allocation(which is what we did in mshadow), we still need expression template.
+   - If we want to keep the syntax that everything is pre-allocated, and expression executes without memory allocation (which is what we did in mshadow), we still need expression template.
