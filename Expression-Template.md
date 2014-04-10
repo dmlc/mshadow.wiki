@@ -57,8 +57,9 @@ Let us think why we need temporal memory allocation when doing operator+. This  
 
 What if we can know the target? The following code ([example/exp-template/exp_lazy.cpp](../blob/master/example/exp-template/exp_lazy.cpp)) achieves this. 
 ```c++
-#include <cstdio>
 // Example Lazy evaluation code
+// for simplicity, we use struct and make all members public
+#include <cstdio>
 struct Vec;
 // expression structure holds the expression
 struct BinaryAddExp{
@@ -74,7 +75,7 @@ struct Vec {
     Vec (float *dptr, int len):len(len),dptr(dptr){}
     // here is where evaluation happens
     inline Vec& operator= (const BinaryAddExp& src){
-        for( int i=0; i< src.lhs.len; ++ i ){
+        for( int i = 0; i < len; ++i ){
             dptr[i] = src.lhs.dptr[i] + src.rhs.dptr[i];
         }
         return *this;
@@ -99,7 +100,7 @@ int main( void ){
 ```
 The idea is that we do not actually do computation in operator+, but only return a expression structure (like abstract syntax tree), and when we overload operator=, we see the target, as well as all the operands, and we can run computation without introducing extra memory!
 #### More Lengthy Equations and Expression Template
-```
+```c++
 // Example code, expression template, and more length equations
 // for simplicity, we use struct and make all members public
 #include <cstdio>
