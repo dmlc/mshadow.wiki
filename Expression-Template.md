@@ -53,6 +53,8 @@ If we add more operator overloading in the same style, we can get the effect we 
 An alternative, more effective way is only overload operator+=, operator-=, which can be implemented without temporal memory allocation. But this limits the equations we can write.
 
 #### Lazy Evaluation
+Let us think why we need temporal memory allocation when doing operator+, but we don't need to if we directly write the update rule. This is because we can directly storing into target memory when we directly write update rule, but we do not know our target in operator+. 
+
 ```c++
 // Example Lazy evaluation code
 struct Vec;
@@ -74,7 +76,7 @@ struct Vec {
         return *this;
     }
 };
-
+// no evaluation happens here
 inline BinaryAddExp operator+ (const Vec& lhs, const Vec& rhs){
     return BinaryAddExp(lhs, rhs);
 } 
