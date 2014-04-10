@@ -181,6 +181,7 @@ The key idea of the code is the template ```Exp<SubType>``` takes type of its de
 Up to this point, you should have understand basic ideas how it works:
 * Lazy evaluation, to allow us see all the operands and target
 * Template composition and recursive evaluation, to allows us evaluate arbitrary composite expressions for element-wise operations.
+* Due to template and inlining, writing expressions are as efficient as if we directly write a for loop to implement the update rule:) So write expressions when you write machine learning codes, and focus your energy on the algorithm part that matters.
 
 =
 #### Separate Expression and its Evaluation
