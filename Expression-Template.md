@@ -48,7 +48,6 @@ inline Vec operator+ (const Vec& lhs, const Vec& rhs){
     return res;
 } 
 ```
-If we add more operator overloading, we can get the effect we want to write equations instead of loop. However, this kind of approach is inefficient, because temporal memory is allocated and de-allocated during each operator, this makes the 
-
+If we add more operator overloading, we can get the effect we want to write equations instead of loop. However, this kind of approach is inefficient, because temporal memory is allocated and de-allocated during each operation, while we could have do better.
 
 #### Lazy Evaluation
