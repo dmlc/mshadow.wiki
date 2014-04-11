@@ -104,7 +104,7 @@ The idea is that we do not actually do computation in operator+, but only return
 
 
 #### More Lengthy Expressions and Expression Template
-By using lazy evaluation, we are cool by avoiding temporal memory allocations. But the function of the code is limited:
+By using lazy evaluation, we are cool by avoiding temporal memory allocations. But the ability of the code is limited:
 * We can only write ```A=B+C```, how about more lengthy expressions.
 * When we add more expression, we need to write more operator= to evaluate each equations.
 
