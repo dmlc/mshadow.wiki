@@ -251,16 +251,36 @@ void ExampleMaxUnpooling(Tensor<cpu, 4> &data_src, Tensor<cpu, 4> &data_pooled, 
 
 ```
 
-======
-##### pad
-
 
 ======
 ##### crop
+* ```crop(Expr<xpu, dim> src, Shape<2> oshape, int start_height, int start_width)```
+* input parameters:
+ - src: input expression 
+ - oshape: output shape after crop
+ - start_height: start height for cropping
+ - start_width: start width for cropping
+* return
+ - cropped expression
+```c++
+void ExampleCrop(TensorContainer<cpu, 3> img, int start_height, int start_width) {
+    TensorContainer<cpu> cropped(Shape3(img.shape[2] - start_width, img.shape[1] - start_height, img.shape[0]);
+    cropped = crop(img, start_height, start_width);
+}
+```
+
 
 ======
 ##### mirror
+* ```mirrow(Expr<xpu, dim> src)```
+* input:
+    - src, source expression to be mirrored
+* output:
+    - expression of mirrored result
+```c++
+void ExampleMirror(TensorContainer<cpu, 3> img) {
+     TensorContainer<cpu> mirrored(img.shape);
+     mirrored = mirror(img);
+}
+``` 
 
-
-======
-##### chpool
