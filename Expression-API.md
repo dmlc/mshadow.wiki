@@ -249,7 +249,8 @@ void ExampleMaxPooling(TensorContainer<cpu, 3> &data, int ksize, int stride) {
 * return:
   Expression, same shape to data_src
 ```c++
-void ExampleMaxUnpooling(Tensor<cpu, 4> &data_src, Tensor<cpu, 4> &data_pooled, Tensor<cpu, 4> &grad_pooled, int ksize, int kstride) {
+void ExampleMaxUnpooling(Tensor<cpu, 4> &data_src, Tensor<cpu, 4> &data_pooled, 
+                         Tensor<cpu, 4> &grad_pooled, int ksize, int kstride) {
     TensorContainer<cpu, 4> grad(Shape4(data_src[3], data_src[2], 
                                  data_src[1], data_src[0]));
     grad = unpool<red::maximum>(data_src, data_pooled, grad_pooled, ksize, kstride);
