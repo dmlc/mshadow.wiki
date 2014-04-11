@@ -221,9 +221,9 @@ void ExampleDecovolution( Tensor<cpu,3> bottom, Tensor<cpu,3> top, Tensor<cpu,2>
   - [option] Shape<2> pshape, output shape
   - ksize: height and width of each patch
   - kstride: stride of each patch
-* return expression:  ```Tensor<xpu, dim>```, with ```shape[0]=in_channel, shape[1]=(out_height - ksize) / kstride + 1, shape[2]=(out_width - ksize) / kstride + 1```,  is Mapper expression or expression in pshape
+* return expression:  ```Expr<xpu, dim>```, with ```shape[0]=in_channel, shape[1]=(out_height - ksize) / kstride + 1, shape[2]=(out_width - ksize) / kstride + 1```,  is Mapper expression or expression in pshape
 ```c++
-void ExampleMaxPooling(Tensor<cpu, 3> &data, Tensor<cpu, 3> &pooled, int ksize, int stride) {
+void ExampleMaxPooling(TensorContainer<cpu, 3> &data, int ksize, int stride) {
     TensorContainer<cpu, 3> pooled(Shape3((data.shape[2] - ksize) / kstride + 1), (data.shape[1] - ksize) / kstride + 1), data.shape[0]);
     pooled = pool<red::maximum>(data, ksize, stride);
 }
