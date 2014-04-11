@@ -229,7 +229,8 @@ void ExampleDecovolution( Tensor<cpu,3> bottom, Tensor<cpu,3> top, Tensor<cpu,2>
 * return expression:  ```Expr<xpu, dim>```, with ```shape[0]=in_channel, shape[1]=(out_height - ksize) / kstride + 1, shape[2]=(out_width - ksize) / kstride + 1```,  is Mapper expression or expression in pshape
 ```c++
 void ExampleMaxPooling(TensorContainer<cpu, 3> &data, int ksize, int stride) {
-    TensorContainer<cpu, 3> pooled(Shape3((data.shape[2] - ksize) / kstride + 1), (data.shape[1] - ksize) / kstride + 1), data.shape[0]);
+    TensorContainer<cpu, 3> pooled(Shape3((data.shape[2] - ksize) / kstride + 1), 
+                                   (data.shape[1] - ksize) / kstride + 1), data.shape[0]);
     pooled = pool<red::maximum>(data, ksize, stride);
 }
 ```
@@ -249,7 +250,8 @@ void ExampleMaxPooling(TensorContainer<cpu, 3> &data, int ksize, int stride) {
   Expression, same shape to data_src
 ```c++
 void ExampleMaxUnpooling(Tensor<cpu, 4> &data_src, Tensor<cpu, 4> &data_pooled, Tensor<cpu, 4> &grad_pooled, int ksize, int kstride) {
-    TensorContainer<cpu, 4> grad(Shape4(data_src[3], data_src[2], data_src[1], data_src[0]));
+    TensorContainer<cpu, 4> grad(Shape4(data_src[3], data_src[2], 
+                                 data_src[1], data_src[0]));
     grad = unpool<red::maximum>(data_src, data_pooled, grad_pooled, ksize, kstride);
 }
 
