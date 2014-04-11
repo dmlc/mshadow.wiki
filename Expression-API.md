@@ -268,6 +268,9 @@ void ExampleMaxUnpooling(Tensor<cpu, 4> &data_src, Tensor<cpu, 4> &data_pooled,
  - oshape: output shape after crop
  - start_height: start height for cropping
  - start_width: start width for cropping
+* Can also be ```crop(Expr<xpu, dim> src, Shape<2> oshape)``` where the crop will happen in center. 
+ - start_height = (src.shape[1] - oshape[1]) / 2
+ - start_width  = (src.shape[0] - oshape[0]) / 2
 * return
  - cropped expression
 ```c++
