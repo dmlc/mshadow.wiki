@@ -204,7 +204,7 @@ struct mul{
     } 
 };
 
-// binary add expression
+// binary map expression
 // note how it is inheritates from Exp
 // and put its own type into the template argument
 template<typename OP,typename TLhs, typename TRhs>
