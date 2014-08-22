@@ -237,12 +237,13 @@ struct Vec: public Exp<Vec>{
         return dptr[i];
     }
 };
-// template add, works for any expressions
+// helper for building BinaryMapExps
 template<typename OP,typename TLhs, typename TRhs>
 inline BinaryMapExp<OP,TLhs,TRhs> F(const Exp<TLhs>& lhs, const Exp<TRhs>& rhs){
     return BinaryMapExp<OP,TLhs,TRhs>(lhs.self(), rhs.self());
 }
 
+// Multiplication BinaryMapExp, implemented via struct mul
 template<typename TLhs, typename TRhs>
 inline BinaryMapExp<mul,TLhs,TRhs> operator* (const Exp<TLhs>& lhs, const Exp<TRhs>& rhs){
     return F<mul>(lhs, rhs);
